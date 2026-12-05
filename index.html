@@ -12,7 +12,7 @@
   <title>Иван и Ляман · Приглашение на свадьбу</title>
   <link rel="icon" href="media-star.webp" type="image/webp">
   <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <script src="motion-v2.js" defer></script>
 <style>
 .names-ornament { top: 18.5%; left: 45.45%; width: 9.1%; }
 .date-spark { top: calc(51 * var(--u)); left: 15.4%; width: calc(40 * var(--u)); }
@@ -22,6 +22,15 @@
 .velvet-sections::before { height: calc(112 * var(--u)); }
 .rsvp-receipt { width: 100%; height: 245px; margin-top: 12px; border: 0; border-radius: 6px; background: #f9f2e7; }
 </style>
+  <link rel="stylesheet" href="motion-v2.css">
+  <style>
+    .js .names-ornament { animation: none; }
+    .js .is-open .names-ornament { animation: winter-star-in 1050ms 860ms both; }
+    .js.motion #invitation-details .star { opacity: 0; transition: opacity 720ms ease; }
+    .js.motion #invitation-details .star.is-visible { opacity: 1; }
+    .js.motion .programme-events.step-2 [data-line="1"],
+    .js.motion .programme-events.step-3 [data-line="2"] { opacity: 1; }
+  </style>
 </head>
 <body>
   <main class="invitation">
@@ -38,13 +47,13 @@
         </div>
         <img class="star cover-star-left cover-reveal" src="media-spark.webp" alt="">
         <img class="star cover-star-right cover-reveal" src="media-star.webp" alt="">
-        <button class="music-toggle cover-reveal" type="button" aria-pressed="false">Включить музыку</button>
+        <button class="music-toggle cover-reveal" type="button" aria-pressed="false" disabled>Включить музыку</button>
       </div>
       <div class="curtains" aria-hidden="true"><div class="curtain left"></div><div class="curtain right"></div></div>
       <button class="open-invitation" type="button" aria-expanded="false" aria-controls="invitation-details">
         <img class="star" src="media-star.webp" alt="">Открыть приглашение
       </button>
-      <audio id="music" preload="auto" src="media-mrs-magic.mp3"></audio>
+      <audio id="music" preload="auto" src="music-mrs-magic.mp3"></audio>
     </section>
     <div id="invitation-details">
       <section class="welcome on-paper">
@@ -82,7 +91,7 @@
           <img class="star venue-star" src="media-star.webp" alt="">
           <h2 class="reveal">Место встречи</h2>
           <p class="venue-name reveal" style="--delay: 135ms"><img src="media-venue.svg" alt="Green Castle"></p>
-          <img class="banquet reveal" style="--delay: 230ms" src="media-table.webp" alt="" width="340" height="227" loading="lazy">
+          <img class="banquet reveal" style="--delay: 230ms" src="table-art.webp" alt="" width="340" height="227" loading="lazy">
           <p class="address reveal" style="--delay: 120ms">проспект Обуховской Обороны, 149Х<br>Санкт-Петербург</p>
           <a class="map-link reveal" href="https://yandex.ru/maps/org/green_castle/25572149309/" target="_blank" rel="noopener">Открыть на карте</a>
         </section>
@@ -91,41 +100,41 @@
             <img class="star programme-star" src="media-spark.webp" alt="">
             <h2 class="reveal">Программа вечера</h2>
             <div class="programme-events">
-              <svg class="timeline reveal" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.5" height="220" viewBox="0 0 36.5 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group">
-<path id="Vector" d="M31.2 0C31.8 1.2 33 2.4 34.1 3.8C32.8 5.3 31.6 6.6 30.3 8C29.5 6.4 28.2 5.2 27.2 4C28.9 2.7 29.9 1.4 31.2 0Z" fill="#350911"/>
-<path id="Vector_2" d="M3.8 106C4.8 107.6 5.8 108.8 7.1 110C5.7 111.1 4.4 112.5 3.2 114C2.3 112.7 1.4 111.3 0 110.2C1.4 108.9 2.7 107.4 3.8 106Z" fill="#350911"/>
-<path id="Vector_3" d="M33.5 212C34.3 213.5 35.3 214.9 36.5 216C35.2 217.3 34.2 218.5 32.7 220C31.9 218.6 30.9 217 29.5 216C30.9 214.8 32.2 213.4 33.5 212Z" fill="#350911"/>
+              <svg class="timeline" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.5" height="220" viewBox="0 0 36.5 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path data-dot="1" d="M31.2 0C31.8 1.2 33 2.4 34.1 3.8C32.8 5.3 31.6 6.6 30.3 8C29.5 6.4 28.2 5.2 27.2 4C28.9 2.7 29.9 1.4 31.2 0Z" fill="#350911"/>
+<path data-dot="2" d="M3.8 106C4.8 107.6 5.8 108.8 7.1 110C5.7 111.1 4.4 112.5 3.2 114C2.3 112.7 1.4 111.3 0 110.2C1.4 108.9 2.7 107.4 3.8 106Z" fill="#350911"/>
+<path data-dot="3" d="M33.5 212C34.3 213.5 35.3 214.9 36.5 216C35.2 217.3 34.2 218.5 32.7 220C31.9 218.6 30.9 217 29.5 216C30.9 214.8 32.2 213.4 33.5 212Z" fill="#350911"/>
 </g>
-<g transform="translate(0.7 14)"><g id="Group" opacity="0.82">
-<path id="Vector" d="M29.199 0.63709C28.699 19.3371 25.399 35.0371 19.099 50.4371C14.199 62.5371 7.69903 74.6371 4.29903 85.8371C3.39903 87.4371 2.89903 86.8371 2.59903 86.1371C4.69903 75.5371 10.299 62.9371 15.699 50.0371C22.599 33.8371 26.799 18.1371 27.999 2.03709C28.299 0.137089 28.599 -0.66291 29.199 0.63709Z" fill="#350911"/>
-<path id="Vector_2" d="M1.99903 107.837C1.69903 124.237 5.69903 142.837 12.599 159.037C18.499 174.337 25.299 185.537 30.699 192.737C31.299 193.637 31.099 194.837 30.299 194.437C23.599 186.237 15.799 173.837 9.69903 159.937C2.59903 143.537 -0.900974 125.837 0.199026 111.137C0.499026 109.437 1.19903 106.637 1.99903 107.837Z" fill="#350911"/>
+<g transform="translate(0.7 14)"><g opacity="0.82">
+<path data-line="1" d="M29.199 0.63709C28.699 19.3371 25.399 35.0371 19.099 50.4371C14.199 62.5371 7.69903 74.6371 4.29903 85.8371C3.39903 87.4371 2.89903 86.8371 2.59903 86.1371C4.69903 75.5371 10.299 62.9371 15.699 50.0371C22.599 33.8371 26.799 18.1371 27.999 2.03709C28.299 0.137089 28.599 -0.66291 29.199 0.63709Z" fill="#350911"/>
+<path data-line="2" d="M1.99903 107.837C1.69903 124.237 5.69903 142.837 12.599 159.037C18.499 174.337 25.299 185.537 30.699 192.737C31.299 193.637 31.099 194.837 30.299 194.437C23.599 186.237 15.799 173.837 9.69903 159.937C2.59903 143.537 -0.900974 125.837 0.199026 111.137C0.499026 109.437 1.19903 106.637 1.99903 107.837Z" fill="#350911"/>
 </g></g></svg>
 
               <ol>
-                <li class="event reveal" style="--delay: 70ms"><div><time>17:00</time><p>Сбор гостей</p></div><img src="media-glasses.webp" alt=""></li>
-                <li class="event reveal" style="--delay: 120ms"><div><time>18:00</time><p>Выход молодоженов</p></div><img src="media-couple.webp" alt=""></li>
-                <li class="event reveal" style="--delay: 170ms"><div><time>22:00</time><p>Свадебный торт</p></div><img src="media-cake.webp" alt=""></li>
+                <li class="event reveal" data-step="1"><div class="event-copy"><time>17:00</time><p>Сбор гостей</p></div><div class="event-art glasses" aria-hidden="true"><span class="glass glass-left"></span><span class="glass glass-right"></span><span class="glass-spark"></span></div></li>
+                <li class="event reveal" data-step="2"><div class="event-copy"><time>18:00</time><p>Выход молодоженов</p></div><img class="event-art couple" src="couple-art.webp" alt="" width="60" height="69"></li>
+                <li class="event reveal" data-step="3"><div class="event-copy"><time>22:00</time><p>Свадебный торт</p></div><img class="event-art cake" src="cake-art.webp" alt="" width="59" height="61"></li>
               </ol>
             </div>
             <img class="star programme-star-end" src="media-star.webp" alt="">
           </div>
         </section>
+        <section class="dress on-paper">
+          <div class="fabric fold-to-dress" aria-hidden="true"></div>
+          <img class="star dress-spark" src="media-spark.webp" alt="">
+          <h2 class="reveal">Дресс-код</h2>
+          <p class="reveal" style="--delay: 120ms">Будем рады, если вы поддержите атмосферу торжества в выбранных оттенках.</p>
+          <ul class="swatches" aria-label="Палитра дресс-кода">
+            <li class="reveal" style="--delay:70ms"><img src="media-swatch-1.webp" alt="Бордовый" loading="lazy"></li>
+            <li class="reveal" style="--delay:150ms"><img src="media-swatch-2.webp" alt="Шоколадный" loading="lazy"></li>
+            <li class="reveal" style="--delay:230ms"><img src="media-swatch-3.webp" alt="Изумрудный" loading="lazy"></li>
+            <li class="reveal" style="--delay:110ms"><img src="media-swatch-4.webp" alt="Оливковый" loading="lazy"></li>
+            <li class="reveal" style="--delay:190ms"><img src="media-swatch-5.webp" alt="Тауп" loading="lazy"></li>
+            <li class="reveal" style="--delay:270ms"><img src="media-swatch-6.webp" alt="Черный" loading="lazy"></li>
+          </ul>
+        </section>
       </div>
-      <section class="dress on-paper">
-        <div class="fabric fold-to-dress" aria-hidden="true"></div>
-        <img class="star dress-spark" src="media-spark.webp" alt="">
-        <h2 class="reveal">Дресс-код</h2>
-        <p class="reveal" style="--delay: 120ms">Будем рады, если вы поддержите атмосферу торжества в выбранных оттенках.</p>
-        <ul class="swatches reveal" style="--delay: 210ms" aria-label="Палитра дресс-кода">
-          <li><img src="media-swatch-1.webp" alt="Бордовый" loading="lazy"></li>
-          <li><img src="media-swatch-2.webp" alt="Шоколадный" loading="lazy"></li>
-          <li><img src="media-swatch-3.webp" alt="Изумрудный" loading="lazy"></li>
-          <li><img src="media-swatch-4.webp" alt="Оливковый" loading="lazy"></li>
-          <li><img src="media-swatch-5.webp" alt="Тауп" loading="lazy"></li>
-          <li><img src="media-swatch-6.webp" alt="Черный" loading="lazy"></li>
-        </ul>
-      </section>
       <section class="wish on-paper">
         <div class="wish-card reveal">
           <h2 class="script-heading"><img src="media-celebrate.svg" alt="Празднуем вместе"></h2>
@@ -196,4 +205,3 @@
   </script>
 </body>
 </html>
-
