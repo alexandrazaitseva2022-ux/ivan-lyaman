@@ -1,0 +1,84 @@
+/* Keep the same paper from the wish card through the RSVP and under the last fold. */
+.response-finale { background: var(--paper) url("media-paper.webp") center / cover; }
+.response-finale > .on-paper, .response-finale .ending { background: none; }
+.response-finale .ending::before {
+  height: 100%;
+  background: var(--wine) url("media-velvet.webp") top center / 100% 100% no-repeat;
+  clip-path: polygon(0 calc(57 * var(--u)), 10% calc(62 * var(--u)), 20% calc(70 * var(--u)),
+    30% calc(77 * var(--u)), 40% calc(78 * var(--u)), 50% calc(74 * var(--u)),
+    60% calc(68 * var(--u)), 70% calc(60 * var(--u)), 80% calc(54 * var(--u)),
+    90% calc(52 * var(--u)), 100% calc(56 * var(--u)), 100% 100%, 0 100%);
+}
+
+/* Long easing gives the heavy velvet time to gather at the edges. */
+.curtain { transition: transform 2300ms cubic-bezier(.58, .015, .27, 1); }
+.is-open .curtain.left { transform: translate3d(-82%, 0, 0); }
+.is-open .curtain.right { transform: translate3d(82%, 0, 0); }
+.open-invitation { transition: opacity 540ms ease; }
+.js .is-open .cover-reveal { animation-duration: 1120ms; }
+.js .names-card { animation-delay: 620ms !important; }
+.js .cover-kicker { animation-delay: 470ms !important; }
+
+/* Moving brush strokes uncover the original Figma outlines. */
+.written-ink { display: block; height: auto; overflow: visible; }
+.ink-drawing .brush {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ink-drawing .brush-done { opacity: 1; }
+.js .cover-writing .brush-done, .js.motion .scroll-writing .brush-done { opacity: 0; }
+.cover-writing.ivan { --write-start: 1120ms; --write-end: 2720ms; }
+.cover-writing.and { --write-start: 2670ms; --write-end: 3050ms; }
+.cover-writing.lyaman { --write-start: 3020ms; --write-end: 4840ms; }
+.written-venue { --write-start: 200ms; --write-end: 1720ms; }
+.banquet { --write-start: 330ms; --write-end: 2490ms; }
+.js .is-open .cover-writing .brush,
+.js.motion .scroll-writing.is-visible .brush,
+.js.motion .is-visible > .scroll-writing .brush {
+  animation: follow-ink var(--pen-length, 800ms) cubic-bezier(.4, .11, .26, 1) calc(var(--write-start) + var(--pen-delay, 0ms)) both;
+}
+.js .is-open .cover-writing .brush-done,
+.js.motion .scroll-writing.is-visible .brush-done,
+.js.motion .is-visible > .scroll-writing .brush-done {
+  animation: finish-ink 280ms ease var(--write-end) both;
+}
+@keyframes follow-ink { to { stroke-dashoffset: 0; } }
+@keyframes finish-ink { to { opacity: 1; } }
+
+.venue-name .written-venue { width: calc(152 * var(--u)); margin: calc(13 * var(--u)) auto 0; }
+.venue .banquet.written-ink { aspect-ratio: 3 / 2; }
+.js.motion .banquet.reveal.written-ink {
+  mask-image: none;
+  transition: opacity 910ms var(--ease), transform 1100ms var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+
+.js.motion .reveal { transition-duration: 860ms, 1020ms; }
+.js.motion .reveal:not(.is-visible):not(:focus-within) { transform: translateY(6px); }
+.js.motion .event-copy, .js.motion .event-art { transition-duration: 840ms, 980ms; }
+.js.motion .event.is-visible .couple { animation-timing-function: cubic-bezier(.32, .03, .27, 1); }
+.js.motion .event.is-visible .cake { animation-timing-function: cubic-bezier(.32, .03, .27, 1); }
+.js.motion .event.reveal:not(.is-visible):not(:focus-within) { transform: none; }
+
+.js.motion .calendar.is-visible .wedding-day::before {
+  animation: calendar-candlelight 2500ms ease-in-out 850ms 2;
+}
+@keyframes calendar-candlelight {
+  0%, 100% { transform: none; filter: none; }
+  31% { transform: rotate(-2.3deg) scale(1.025); filter: drop-shadow(0 0 4px #f1c69845); }
+  65% { transform: rotate(2deg) scale(1.04); filter: drop-shadow(0 0 5px #f1c69861); }
+}
+
+.js.motion .fabric[data-settle].is-visible { animation: velvet-unfurl 3100ms cubic-bezier(.27, .05, .28, 1) both; }
+@keyframes velvet-unfurl {
+  0% { transform: translateY(calc(-3 * var(--u))) scale(1.02, 1.036); }
+  58% { transform: translateY(calc(.7 * var(--u))) scale(1.007, 1.01); }
+  100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .is-open .ink-drawing .brush-done { opacity: 1; animation: none !important; }
+  .js.motion .calendar.is-visible .wedding-day::before { animation: none; }
+}
