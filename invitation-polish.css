@@ -1,0 +1,189 @@
+/* Anchor the caption to the artwork so their gap survives short viewports. */
+.cover-kicker {
+  top: auto;
+  bottom: calc(50% + 290 * var(--u));
+  text-align: center;
+  z-index: 1;
+}
+
+/* The greeting paper overlaps the last few pixels of the opened curtain. */
+.welcome.on-paper {
+  background: none;
+  isolation: isolate;
+}
+.welcome::before {
+  content: "";
+  position: absolute;
+  inset: calc(-20 * var(--u)) 0 0;
+  z-index: -1;
+  background: var(--paper) url("media-paper.webp") center calc(50% + 10 * var(--u)) / 100% auto no-repeat;
+  mask-image: linear-gradient(transparent, #000 calc(20 * var(--u)));
+  pointer-events: none;
+}
+
+/* End the paper inside the opaque ribbon, following its existing folds. */
+.ending::before {
+  height: calc(100 * var(--u));
+  mask-image: none;
+  clip-path: polygon(0 0, 100% 0, 100% 56%, 90% 52%, 80% 54%, 70% 60%,
+    60% 68%, 50% 74%, 40% 78%, 30% 77%, 20% 70%, 10% 62%, 0 57%);
+}
+.ending > img.script-heading, .ending > h2 { position: relative; }
+
+.js.motion .reveal {
+  transition-duration: 720ms, 840ms;
+}
+.js.motion .event.reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.glass { background-image: url("glass-ink.webp"); }
+.js.motion .event-copy, .js.motion .event-art {
+  transition: opacity 700ms var(--ease), transform 800ms var(--ease);
+}
+.js.motion .event-copy { transition-delay: var(--delay, 0ms); }
+.js.motion .event.is-visible .event-art { transition-delay: calc(var(--delay, 0ms) + 175ms); }
+.js.motion .event.is-visible .glass-left { animation: glass-left-toast 1500ms var(--ease) 185ms both; }
+.js.motion .event.is-visible .glass-right { animation: glass-right-toast 1500ms var(--ease) 185ms both; }
+.js.motion .event.is-visible .glass-spark { animation: glass-toast-spark 820ms ease 870ms both; }
+.js.motion .event.is-visible .couple { animation: couple-glide 1590ms var(--ease) calc(var(--delay, 0ms) + 180ms) both; }
+.js.motion .event.is-visible .cake { animation: cake-lift 1370ms var(--ease) calc(var(--delay, 0ms) + 175ms) both; }
+
+@keyframes glass-left-toast {
+  0% { transform: translate(-10%, 3%) rotate(-8deg); }
+  46% { transform: none; }
+  71% { transform: translateX(-3%) rotate(-3deg); }
+  100% { transform: none; }
+}
+@keyframes glass-right-toast {
+  0% { transform: translate(10%, 3%) rotate(8deg); }
+  46% { transform: none; }
+  71% { transform: translateX(3%) rotate(3deg); }
+  100% { transform: none; }
+}
+@keyframes glass-toast-spark {
+  0%, 100% { opacity: 0; transform: scale(.65) rotate(-8deg); }
+  22% { opacity: .9; transform: scale(1.05) rotate(6deg); }
+}
+@keyframes couple-glide {
+  0% { transform: translate(-13%, 7%) rotate(-3deg); }
+  56% { transform: translate(-3%, -2%) rotate(.8deg); }
+  100% { transform: none; }
+}
+@keyframes cake-lift {
+  0% { transform: translateY(15%) rotate(3deg) scale(.93); }
+  63% { transform: translateY(-2%) scale(1.015); }
+  100% { transform: none; }
+}
+
+.js.motion .locket-scene.is-visible .locket {
+  animation: locket-settle 1120ms var(--ease) 265ms both;
+}
+@keyframes locket-settle {
+  0% { transform: translateY(7px) rotate(-3.2deg); }
+  67% { transform: translateY(-2px) rotate(.7deg); }
+  100% { transform: none; }
+}
+
+.js.motion .banquet.reveal {
+  mask-image: linear-gradient(115deg, #000 41%, transparent 58%);
+  mask-size: 300% 100%;
+  mask-position: 100% 0;
+  transition: opacity 850ms var(--ease), transform 950ms var(--ease), mask-position 1350ms var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+.js.motion .banquet.is-visible { mask-position: 0 0; }
+
+.js.motion .swatches .reveal {
+  transform: translateY(7px) scale(.95);
+}
+.js.motion .swatches .reveal.is-visible { transform: none; }
+
+.rsvp textarea { resize: none; overflow-y: hidden; }
+.rsvp fieldset label {
+  min-height: max(44px, calc(34 * var(--u)));
+  gap: calc(10 * var(--u));
+}
+.rsvp input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: max(14px, calc(13.5 * var(--u)));
+  aspect-ratio: 1;
+  flex: none;
+  border: 1px solid #6f4048;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--wine);
+}
+.rsvp input[type="radio"]::before {
+  content: "";
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: inherit;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform 230ms var(--ease);
+}
+.rsvp input[type="radio"]:checked { border-color: var(--wine); }
+.rsvp input[type="radio"]:checked::before { transform: scale(1); }
+.rsvp input[type="radio"]:focus-visible { outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+/* Match the spacing and line boxes of the Figma typography. */
+.cover-kicker { font-size: calc(11.5 * var(--u)); }
+.welcome { padding-top: calc(67 * var(--u)); }
+.welcome > p { margin-top: calc(21.5 * var(--u)); }
+.venue .banquet { margin-top: calc(10.3 * var(--u)); }
+.programme h2, .dress h2, .rsvp h2, .ending h2 {
+  font-size: calc(31 * var(--u));
+  line-height: calc(34 * var(--u));
+}
+.dress { padding-top: calc(181 * var(--u)); }
+.dress p {
+  width: 85.13%;
+  margin-top: calc(15 * var(--u));
+  line-height: calc(24 * var(--u));
+}
+.dress .swatches { margin-top: calc(34 * var(--u)); }
+.rsvp { padding-top: calc(37 * var(--u)); }
+.rsvp-form { margin-top: calc(25 * var(--u)); }
+.rsvp-form > label { display: block; line-height: calc(25 * var(--u)); }
+.rsvp textarea { min-height: max(35px, calc(34 * var(--u))); font-size: max(16px, calc(17 * var(--u))); }
+.rsvp fieldset { margin-top: calc(19 * var(--u)); }
+.ending > img.script-heading { margin-top: calc(21 * var(--u)); }
+
+.js.motion #invitation-details .star.is-visible {
+  animation: star-breathe var(--twinkle-period, 4500ms) ease-in-out var(--twinkle-wait, 650ms) 2;
+}
+.welcome-star { --twinkle-period: 4200ms; --twinkle-wait: 670ms; --twinkle-turn: 3deg; }
+.date-spark { --twinkle-period: 5100ms; --twinkle-wait: 400ms; --twinkle-turn: -2deg; }
+.venue-star { --twinkle-period: 4400ms; --twinkle-wait: 1140ms; --twinkle-turn: -4deg; }
+.programme-star { --twinkle-period: 5100ms; --twinkle-wait: 880ms; --twinkle-turn: 2deg; }
+.programme-star-end { --twinkle-period: 4800ms; --twinkle-wait: 1360ms; --twinkle-turn: 3deg; }
+.dress-spark { --twinkle-period: 5300ms; --twinkle-wait: 570ms; --twinkle-turn: -2deg; }
+.ending-star { --twinkle-period: 4700ms; --twinkle-wait: 730ms; --twinkle-turn: 3deg; }
+@keyframes star-breathe {
+  0%, 100% { opacity: 1; transform: none; }
+  26% { opacity: .78; transform: scale(.96); }
+  55% { opacity: 1; transform: scale(1.11) rotate(var(--twinkle-turn, 3deg)); }
+  78% { opacity: .85; transform: scale(.99); }
+}
+.js.motion .fabric[data-settle].is-visible {
+  animation: velvet-settle 2450ms var(--ease) both;
+}
+@keyframes velvet-settle {
+  0% { transform: translateY(calc(-2.2 * var(--u))) scale(1.02, 1.025); }
+  47% { transform: translateY(calc(1.2 * var(--u))) scale(1.009, 1.015); }
+  100% { transform: none; }
+}
