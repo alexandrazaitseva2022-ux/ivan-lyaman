@@ -30,6 +30,14 @@
     .js.motion #invitation-details .star.is-visible { opacity: 1; }
     .js.motion .programme-events.step-2 [data-line="1"],
     .js.motion .programme-events.step-3 [data-line="2"] { opacity: 1; }
+    .event:nth-child(2) { --delay: 145ms; }
+    .event:nth-child(3) { --delay: 290ms; }
+    .js.motion .event-copy { transition-delay: var(--delay, 0ms); }
+    .js.motion .event.is-visible .event-art { transition-delay: calc(var(--delay, 0ms) + 235ms); }
+    .js.motion .event.is-visible .couple { animation-delay: calc(var(--delay, 0ms) + 290ms); }
+    .js.motion .event.is-visible .cake { animation-delay: calc(var(--delay, 0ms) + 260ms); }
+    .js.motion .programme-events.step-2 [data-line="1"] { transition-delay: 145ms; }
+    .js.motion .programme-events.step-3 [data-line="2"] { transition-delay: 290ms; }
   </style>
 </head>
 <body>
