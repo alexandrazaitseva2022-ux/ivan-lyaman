@@ -70,6 +70,17 @@
       pointer-events: none;
     }
     .response-finale > .dress::before { content: none; }
+    .welcome::before {
+      inset-block-start: calc(-42 * var(--u));
+      background-position: center calc(50% + 21 * var(--u));
+      --paper-edge:
+        radial-gradient(ellipse 112% calc(55 * var(--u)) at 50% calc(58 * var(--u)),
+          #000 55%, rgb(0 0 0 / .92) 63%, rgb(0 0 0 / .66) 73%,
+          rgb(0 0 0 / .32) 83%, rgb(0 0 0 / .09) 92%, transparent 100%),
+        linear-gradient(transparent calc(36 * var(--u)), #000 calc(40 * var(--u)));
+      -webkit-mask-image: var(--paper-edge);
+      mask-image: var(--paper-edge);
+    }
   </style>
 </head>
 <body>
