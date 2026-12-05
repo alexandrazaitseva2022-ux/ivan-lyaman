@@ -44,6 +44,32 @@
   <style>
     .cover-writing.and { --write-start: 2780ms; --write-end: 3130ms; }
     .cover-writing.lyaman { --write-start: 3190ms; --write-end: 5010ms; }
+
+    /* Keep the velvet above the fold and paint the paper beneath it as one surface. */
+    .velvet-sections {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: [venue] auto [programme] auto [paper] calc(158 * var(--u)) [below-fold] auto [end];
+    }
+    .velvet-sections > .venue { grid-area: venue / 1 / programme / 2; }
+    .velvet-sections > .programme { grid-area: programme / 1 / paper / 2; }
+    .velvet-sections::before { grid-area: venue / 1 / below-fold / 2; inset: 0; height: auto; }
+    .velvet-sections > .response-finale {
+      grid-area: paper / 1 / end / 2;
+      position: relative;
+      isolation: isolate;
+      background: none;
+    }
+    .velvet-sections > .response-finale::before {
+      content: "";
+      position: absolute;
+      inset: calc(94 * var(--u)) 0 0;
+      z-index: -1;
+      background: var(--paper) url("media-paper.webp") center / cover;
+      mask-image: linear-gradient(transparent, #000 calc(18 * var(--u)));
+      pointer-events: none;
+    }
+    .response-finale > .dress::before { content: none; }
   </style>
 </head>
 <body>
@@ -134,48 +160,48 @@
             <img class="star programme-star-end" src="media-star.webp" alt="">
           </div>
         </section>
-        <section class="dress on-paper">
-          <div class="fabric fold-to-dress" data-settle aria-hidden="true"></div>
-          <img class="star dress-spark" src="media-spark.webp" alt="">
-          <h2 class="reveal">Дресс-код</h2>
-          <p class="reveal" style="--delay: 120ms">Будем рады, если вы поддержите атмосферу торжества в выбранных оттенках.</p>
-          <ul class="swatches" aria-label="Палитра дресс-кода">
-            <li class="reveal" style="--delay:70ms"><img src="media-swatch-1.webp" alt="Бордовый" loading="lazy"></li>
-            <li class="reveal" style="--delay:150ms"><img src="media-swatch-2.webp" alt="Шоколадный" loading="lazy"></li>
-            <li class="reveal" style="--delay:230ms"><img src="media-swatch-3.webp" alt="Изумрудный" loading="lazy"></li>
-            <li class="reveal" style="--delay:110ms"><img src="media-swatch-4.webp" alt="Оливковый" loading="lazy"></li>
-            <li class="reveal" style="--delay:190ms"><img src="media-swatch-5.webp" alt="Тауп" loading="lazy"></li>
-            <li class="reveal" style="--delay:270ms"><img src="media-swatch-6.webp" alt="Черный" loading="lazy"></li>
-          </ul>
-        </section>
-      </div>
-      <div class="response-finale">
-        <section class="wish on-paper">
-          <div class="wish-card reveal">
-            <h2 class="script-heading"><img src="media-celebrate.svg" alt="Празднуем вместе"></h2>
-            <p>Приходите с хорошим настроением<br>и готовностью танцевать!<br>Мы очень ждем встречи и будем рады<br>обнять каждого из вас.</p>
-          </div>
-        </section>
-        <section class="rsvp on-paper">
-          <h2 class="reveal">Ваш ответ</h2>
-          <form class="rsvp-form reveal" action="https://docs.google.com/forms/d/e/1FAIpQLSccRm_ekL-93U13v8JXjP8Z-wmB-IXToxi6lbXqOrIId9A-iQ/formResponse?embedded=true&amp;hl=ru" target="rsvp-receipt" method="post" style="--delay: 130ms">
-            <label for="guest-names">Имена гостей</label>
-            <textarea id="guest-names" name="entry.1616907471" maxlength="800" rows="1" placeholder="Каждое имя с новой строки" required></textarea>
-            <fieldset>
-              <legend>Вы сможете прийти?</legend>
-              <label><input type="radio" name="entry.1640504909" value="Да, с удовольствием" required>Да, с удовольствием</label>
-              <label><input type="radio" name="entry.1640504909" value="К сожалению, нет">К сожалению, нет</label>
-            </fieldset>
-            <button type="submit">Отправить ответ</button>
-            <p class="form-result" role="status"></p><iframe class="rsvp-receipt" name="rsvp-receipt" title="Результат отправки в Google Формы" hidden></iframe>
-          </form>
-        </section>
-        <footer class="ending">
-          <div class="fabric fold-to-ending" data-settle aria-hidden="true"></div>
-          <img class="star ending-star" src="media-star.webp" alt="">
-          <h2 class="reveal">До скорой встречи!</h2>
-          <img class="script-heading reveal" style="--delay: 130ms" src="media-signature.svg" alt="Иван и Ляман">
-        </footer>
+        <div class="response-finale">
+          <section class="dress on-paper">
+            <div class="fabric fold-to-dress" data-settle aria-hidden="true"></div>
+            <img class="star dress-spark" src="media-spark.webp" alt="">
+            <h2 class="reveal">Дресс-код</h2>
+            <p class="reveal" style="--delay: 120ms">Будем рады, если вы поддержите атмосферу торжества в выбранных оттенках.</p>
+            <ul class="swatches" aria-label="Палитра дресс-кода">
+              <li class="reveal" style="--delay:70ms"><img src="media-swatch-1.webp" alt="Бордовый" loading="lazy"></li>
+              <li class="reveal" style="--delay:150ms"><img src="media-swatch-2.webp" alt="Шоколадный" loading="lazy"></li>
+              <li class="reveal" style="--delay:230ms"><img src="media-swatch-3.webp" alt="Изумрудный" loading="lazy"></li>
+              <li class="reveal" style="--delay:110ms"><img src="media-swatch-4.webp" alt="Оливковый" loading="lazy"></li>
+              <li class="reveal" style="--delay:190ms"><img src="media-swatch-5.webp" alt="Тауп" loading="lazy"></li>
+              <li class="reveal" style="--delay:270ms"><img src="media-swatch-6.webp" alt="Черный" loading="lazy"></li>
+            </ul>
+          </section>
+          <section class="wish on-paper">
+            <div class="wish-card reveal">
+              <h2 class="script-heading"><img src="media-celebrate.svg" alt="Празднуем вместе"></h2>
+              <p>Приходите с хорошим настроением<br>и готовностью танцевать!<br>Мы очень ждем встречи и будем рады<br>обнять каждого из вас.</p>
+            </div>
+          </section>
+          <section class="rsvp on-paper">
+            <h2 class="reveal">Ваш ответ</h2>
+            <form class="rsvp-form reveal" action="https://docs.google.com/forms/d/e/1FAIpQLSccRm_ekL-93U13v8JXjP8Z-wmB-IXToxi6lbXqOrIId9A-iQ/formResponse?embedded=true&amp;hl=ru" target="rsvp-receipt" method="post" style="--delay: 130ms">
+              <label for="guest-names">Имена гостей</label>
+              <textarea id="guest-names" name="entry.1616907471" maxlength="800" rows="1" placeholder="Каждое имя с новой строки" required></textarea>
+              <fieldset>
+                <legend>Вы сможете прийти?</legend>
+                <label><input type="radio" name="entry.1640504909" value="Да, с удовольствием" required>Да, с удовольствием</label>
+                <label><input type="radio" name="entry.1640504909" value="К сожалению, нет">К сожалению, нет</label>
+              </fieldset>
+              <button type="submit">Отправить ответ</button>
+              <p class="form-result" role="status"></p><iframe class="rsvp-receipt" name="rsvp-receipt" title="Результат отправки в Google Формы" hidden></iframe>
+            </form>
+          </section>
+          <footer class="ending">
+            <div class="fabric fold-to-ending" data-settle aria-hidden="true"></div>
+            <img class="star ending-star" src="media-star.webp" alt="">
+            <h2 class="reveal">До скорой встречи!</h2>
+            <img class="script-heading reveal" style="--delay: 130ms" src="media-signature.svg" alt="Иван и Ляман">
+          </footer>
+        </div>
       </div>
     </div>
   </main>
