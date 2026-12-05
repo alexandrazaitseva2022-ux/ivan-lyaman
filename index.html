@@ -13,6 +13,15 @@
   <link rel="icon" href="media-star.webp" type="image/webp">
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
+<style>
+.names-ornament { top: 18.5%; left: 45.45%; width: 9.1%; }
+.date-spark { top: calc(51 * var(--u)); left: 15.4%; width: calc(40 * var(--u)); }
+.dress-spark { z-index: 1; top: calc(164 * var(--u)); right: 13%; width: calc(41 * var(--u)); }
+.timeline { top: calc(3 * var(--u)); left: 37.5%; width: calc(36.5 * var(--u)); height: calc(220 * var(--u)); }
+.locket-lines { inset-inline: 7.18%; top: 43%; width: 85.64%; }
+.velvet-sections::before { height: calc(112 * var(--u)); }
+.rsvp-receipt { width: 100%; height: 245px; margin-top: 12px; border: 0; border-radius: 6px; background: #f9f2e7; }
+</style>
 </head>
 <body>
   <main class="invitation">
@@ -20,7 +29,7 @@
       <div class="cover-scene">
         <p class="cover-kicker cover-reveal">Приглашение на свадьбу</p>
         <div class="names-card cover-reveal">
-          <img class="star names-ornament" src="media-spark.webp" alt="">
+          <img class="star names-ornament" src="media-star.webp" alt="">
           <h1 class="names">
             <img class="ivan cover-reveal" src="media-ivan.svg" alt="Иван">
             <img class="and cover-reveal" src="media-and.svg" alt="и">
@@ -43,12 +52,19 @@
         <h2 class="script-heading reveal"><img src="media-dear.svg" alt="Дорогие гости!"></h2>
         <p class="reveal" style="--delay: 150ms">Приглашаем вас на нашу свадьбу.<br>Нам очень хочется, чтобы в этот<br>зимний вечер вы были рядом.</p>
         <div class="locket-scene reveal" style="--delay: 310ms">
-          <img class="locket-lines" src="media-locket-lines.svg" alt="">
+          <svg class="locket-lines" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="334" height="11.8423" viewBox="0 0 334 11.8423" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group" opacity="0.82">
+<path id="Vector" d="M0 5.69621C15 -0.503794 31 -2.00379 46.4 2.99621C57 6.39621 66.4 10.2962 75 11.6962C66.9 12.3962 56.9 9.79621 45.5 6.19621C30.2 1.29621 15.1 1.19621 0 5.69621Z" fill="#350911"/>
+<path id="Vector_2" d="M258 11.6962C267 10.1962 276.9 6.5962 288.8 3.5962C303.6 -0.103796 318 0.396205 334 4.1962C319.1 2.1962 304.6 2.6962 289.8 6.6962C277.9 9.8962 267.2 12.4962 258 11.6962Z" fill="#350911"/>
+</g>
+</svg>
+
           <div class="locket"><img src="media-locket.webp" alt=""><span class="initial-ivan">И</span><span class="initial-lyaman">Л</span></div>
         </div>
       </section>
       <section class="date on-wine" aria-label="Суббота, 26 декабря 2026 года">
         <div class="fabric fold-to-date" aria-hidden="true"></div>
+        <img class="star date-spark" src="media-spark.webp" alt="">
         <h2 class="script-heading reveal"><img src="media-december.svg" alt="Декабрь 2026"></h2>
         <div class="calendar reveal" style="--delay: 200ms" aria-hidden="true">
           <div class="weekdays"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
@@ -75,7 +91,17 @@
             <img class="star programme-star" src="media-spark.webp" alt="">
             <h2 class="reveal">Программа вечера</h2>
             <div class="programme-events">
-              <img src="media-timeline.svg" class="timeline reveal" alt="">
+              <svg class="timeline reveal" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.5" height="220" viewBox="0 0 36.5 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group">
+<path id="Vector" d="M31.2 0C31.8 1.2 33 2.4 34.1 3.8C32.8 5.3 31.6 6.6 30.3 8C29.5 6.4 28.2 5.2 27.2 4C28.9 2.7 29.9 1.4 31.2 0Z" fill="#350911"/>
+<path id="Vector_2" d="M3.8 106C4.8 107.6 5.8 108.8 7.1 110C5.7 111.1 4.4 112.5 3.2 114C2.3 112.7 1.4 111.3 0 110.2C1.4 108.9 2.7 107.4 3.8 106Z" fill="#350911"/>
+<path id="Vector_3" d="M33.5 212C34.3 213.5 35.3 214.9 36.5 216C35.2 217.3 34.2 218.5 32.7 220C31.9 218.6 30.9 217 29.5 216C30.9 214.8 32.2 213.4 33.5 212Z" fill="#350911"/>
+</g>
+<g transform="translate(0.7 14)"><g id="Group" opacity="0.82">
+<path id="Vector" d="M29.199 0.63709C28.699 19.3371 25.399 35.0371 19.099 50.4371C14.199 62.5371 7.69903 74.6371 4.29903 85.8371C3.39903 87.4371 2.89903 86.8371 2.59903 86.1371C4.69903 75.5371 10.299 62.9371 15.699 50.0371C22.599 33.8371 26.799 18.1371 27.999 2.03709C28.299 0.137089 28.599 -0.66291 29.199 0.63709Z" fill="#350911"/>
+<path id="Vector_2" d="M1.99903 107.837C1.69903 124.237 5.69903 142.837 12.599 159.037C18.499 174.337 25.299 185.537 30.699 192.737C31.299 193.637 31.099 194.837 30.299 194.437C23.599 186.237 15.799 173.837 9.69903 159.937C2.59903 143.537 -0.900974 125.837 0.199026 111.137C0.499026 109.437 1.19903 106.637 1.99903 107.837Z" fill="#350911"/>
+</g></g></svg>
+
               <ol>
                 <li class="event reveal" style="--delay: 70ms"><div><time>17:00</time><p>Сбор гостей</p></div><img src="media-glasses.webp" alt=""></li>
                 <li class="event reveal" style="--delay: 120ms"><div><time>18:00</time><p>Выход молодоженов</p></div><img src="media-couple.webp" alt=""></li>
@@ -88,6 +114,7 @@
       </div>
       <section class="dress on-paper">
         <div class="fabric fold-to-dress" aria-hidden="true"></div>
+        <img class="star dress-spark" src="media-spark.webp" alt="">
         <h2 class="reveal">Дресс-код</h2>
         <p class="reveal" style="--delay: 120ms">Будем рады, если вы поддержите атмосферу торжества в выбранных оттенках.</p>
         <ul class="swatches reveal" style="--delay: 210ms" aria-label="Палитра дресс-кода">
@@ -107,16 +134,16 @@
       </section>
       <section class="rsvp on-paper">
         <h2 class="reveal">Ваш ответ</h2>
-        <form class="rsvp-form reveal" method="post" style="--delay: 130ms">
+        <form class="rsvp-form reveal" action="https://docs.google.com/forms/d/e/1FAIpQLSccRm_ekL-93U13v8JXjP8Z-wmB-IXToxi6lbXqOrIId9A-iQ/formResponse?embedded=true&amp;hl=ru" target="rsvp-receipt" method="post" style="--delay: 130ms">
           <label for="guest-names">Имена гостей</label>
-          <textarea id="guest-names" name="names" maxlength="800" rows="2" placeholder="Каждое имя с новой строки" required></textarea>
+          <textarea id="guest-names" name="entry.1616907471" maxlength="800" rows="2" placeholder="Каждое имя с новой строки" required></textarea>
           <fieldset>
             <legend>Вы сможете прийти?</legend>
-            <label><input type="radio" name="attendance" value="Да, с удовольствием" required>Да, с удовольствием</label>
-            <label><input type="radio" name="attendance" value="К сожалению, нет">К сожалению, нет</label>
+            <label><input type="radio" name="entry.1640504909" value="Да, с удовольствием" required>Да, с удовольствием</label>
+            <label><input type="radio" name="entry.1640504909" value="К сожалению, нет">К сожалению, нет</label>
           </fieldset>
           <button type="submit">Отправить ответ</button>
-          <p class="form-result" role="status"></p>
+          <p class="form-result" role="status"></p><iframe class="rsvp-receipt" name="rsvp-receipt" title="Результат отправки в Google Формы" hidden></iframe>
         </form>
       </section>
       <footer class="ending">
@@ -127,5 +154,46 @@
       </footer>
     </div>
   </main>
+  <script>
+    {
+      const guestForm = document.querySelector('.rsvp-form');
+      const names = guestForm.querySelector('textarea');
+      const receipt = guestForm.querySelector('.rsvp-receipt');
+      const button = guestForm.querySelector('button');
+      const status = guestForm.querySelector('.form-result');
+      let submitting = false;
+      let timer;
+      guestForm.addEventListener('submit', (event) => {
+        event.stopImmediatePropagation();
+        names.value = names.value.trim();
+        if (!names.value || submitting) {
+          event.preventDefault();
+          if (!submitting) {
+            status.textContent = 'Пожалуйста, укажите имена гостей.';
+            names.focus();
+          }
+          return;
+        }
+        receipt.hidden = true;
+        status.textContent = 'Отправляем ответ…';
+        submitting = true;
+        button.disabled = true;
+        timer = setTimeout(() => {
+          submitting = false;
+          button.disabled = false;
+          status.textContent = 'Подтверждение задерживается. Пожалуйста, дождитесь результата или попробуйте еще раз.';
+        }, 15000);
+      }, true);
+      receipt.addEventListener('load', () => {
+        if (!submitting) return;
+        clearTimeout(timer);
+        submitting = false;
+        button.disabled = false;
+        status.textContent = '';
+        receipt.hidden = false;
+      });
+    }
+  </script>
 </body>
 </html>
+
