@@ -1,3 +1,5 @@
+:root { --soft-reveal: cubic-bezier(.38, .09, .38, 1); }
+
 .music-toggle,
 .music-toggle[aria-pressed="true"],
 .map-link {
@@ -41,11 +43,28 @@
 .locket span { font-size: calc(29 * var(--u)); }
 .locket-lines { inset-inline: 5.5%; top: 52%; width: 89%; opacity: 1; }
 .locket-lines path { transform: scale(.74); }
-.js.motion .locket-scene.is-visible .locket { animation-name: locket-preview-settle; }
-@keyframes locket-preview-settle {
-  0% { transform: translateY(4px) rotate(4deg); }
-  68% { transform: rotate(-1deg); }
+.js.motion .locket-scene.reveal:not(.reveal-passed) {
+  transition: opacity 1420ms var(--soft-reveal), transform 1460ms var(--soft-reveal);
+}
+.js.motion .locket-scene.reveal:not(.is-visible):not(:focus-within) { transform: translateY(2px); }
+.js.motion .locket-scene.is-visible:not(.reveal-passed) .locket {
+  animation: pendant-arrival 1640ms var(--soft-reveal) both;
+}
+@keyframes pendant-arrival {
+  0% { transform: translateY(1.5px) rotate(1.7deg); }
+  67% { transform: rotate(-.35deg); }
   100% { transform: none; }
+}
+.js.motion .locket-scene.is-visible:not(.reveal-passed) .locket::after {
+  animation: soft-pendant-light 1600ms ease-in-out 1320ms both;
+}
+@keyframes soft-pendant-light {
+  0% { background-position: 100% 0; opacity: 0; }
+  52% { opacity: .31; }
+  100% { background-position: 0 0; opacity: 0; }
+}
+.js.motion .locket-lines {
+  transition: clip-path 1150ms var(--soft-reveal) 310ms;
 }
 
 #welcome-title {
@@ -76,12 +95,12 @@
 
 #date-title { --write-delay: 80ms; --write-duration: 1600ms; }
 .js.motion .date .calendar.reveal {
-  transition: opacity 780ms ease-out, transform 900ms var(--ease);
+  transition: opacity 940ms var(--soft-reveal), transform 980ms var(--soft-reveal);
 }
 .js.motion .date .calendar.reveal:not(.is-visible) { transform: translateY(3px); }
 .js.motion .date .calendar .days { opacity: 1; transition: none; }
 .js.motion .date .calendar .wedding-day::before {
-  transition: opacity 610ms ease-out 420ms, transform 760ms var(--ease) 420ms;
+  transition: opacity 690ms var(--soft-reveal) 420ms, transform 850ms var(--soft-reveal) 420ms;
   transform: scale(.97);
 }
 .js.motion .date .calendar.is-visible .wedding-day::before {
@@ -174,21 +193,21 @@
 }
 .js.motion .venue-name.reveal { transition-duration: 250ms; transform: none; }
 .js.motion .venue .banquet.reveal.ink-run {
-  transition: opacity 1080ms ease-out, transform 1120ms var(--ease);
+  transition: opacity 1240ms var(--soft-reveal), transform 1260ms var(--soft-reveal);
 }
 .js.motion .venue .banquet.reveal:not(.is-visible) { transform: translateY(3px); }
 .js.motion #invitation-details .venue-star.is-visible { animation: none; }
 
 #wish-title { --write-delay: 80ms; --write-duration: 1570ms; }
-#ending-signature { --write-delay: 430ms; --write-duration: 1590ms; }
+#ending-signature { --write-delay: 550ms; --write-duration: 1590ms; }
 .js.motion :is(#wish-title, #ending-signature) .ink-track,
 .js.motion :is(#wish-title, #ending-signature) .ink-track > img {
   animation-timing-function: cubic-bezier(.36, .12, .31, 1);
 }
 .js.motion :is(.programme-card, #programme-title, #dress-title, #dress-copy, .swatches .reveal,
   .wish-card p, #rsvp-title, .rsvp-form, #ending-title).reveal:not(.reveal-passed) {
-  transition-duration: 850ms, 960ms;
-  transition-timing-function: ease-out, var(--ease);
+  transition-duration: 940ms, 1000ms;
+  transition-timing-function: var(--soft-reveal);
 }
 .js.motion :is(.programme-card, #programme-title, #dress-title, #dress-copy, .swatches .reveal,
   .wish-card p, #rsvp-title, .rsvp-form, #ending-title).reveal:not(.is-visible):not(:focus-within) {
@@ -196,7 +215,7 @@
 }
 
 .js.motion .programme-events :is(.event-copy, .event-art) {
-  transition: opacity 840ms ease-out, transform 925ms var(--ease);
+  transition: opacity 930ms var(--soft-reveal), transform 980ms var(--soft-reveal);
 }
 .js.motion .programme-events .event.is-visible .event-art { transition-delay: 155ms; }
 .js.motion .programme-events .event.is-visible :is(.glass, .couple, .cake) { animation: none; }
@@ -282,7 +301,7 @@
 }
 .js .is-open .names-ornament { animation-delay: 4540ms !important; }
 .js .is-open .cover-star-right { animation-delay: 4760ms !important; }
-.js.motion #invitation-details .ending-star { --spark-wait: 1910ms; }
+.js.motion #invitation-details .ending-star { --spark-wait: 2130ms; }
 @keyframes star-settle {
   0% { opacity: 0; transform: rotate(-2.2deg); }
   55% { opacity: .88; transform: rotate(2deg); }
@@ -315,3 +334,16 @@
 .programme-events .event .glasses { width: calc(75 * var(--u)); height: calc(49 * var(--u)); }
 .programme-events .event:nth-child(2) .couple { width: calc(53 * var(--u)); height: calc(61 * var(--u)); }
 .programme-events .event:nth-child(3) .cake { width: calc(57 * var(--u)); height: calc(57 * var(--u)); }
+
+.js .is-open .cover-reveal { animation-timing-function: var(--soft-reveal); }
+.js.motion :is(#welcome-copy, #venue-title, #venue-address, .map-link).reveal:not(.reveal-passed) {
+  transition-duration: 960ms, 1040ms;
+  transition-timing-function: var(--soft-reveal);
+}
+.js.motion :is(#welcome-copy, #venue-title, #venue-address, .map-link).reveal:not(.is-visible):not(:focus-within) {
+  transform: translateY(2px);
+}
+.js.motion :is(.script-heading, .venue-name).reveal:not(.reveal-passed) {
+  transition-duration: 500ms;
+  transition-timing-function: var(--soft-reveal);
+}
