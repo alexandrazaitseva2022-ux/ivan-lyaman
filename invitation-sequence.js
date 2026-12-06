@@ -103,6 +103,7 @@ function startReveal() {
   const entered = new Set();
   const shownAt = new WeakMap();
   let observer;
+  let endingObserver;
   let timer;
 
   function show(item, passed = false) {
@@ -110,6 +111,7 @@ function startReveal() {
     shownAt.set(item, passed ? -Infinity : performance.now());
     entered.delete(item);
     observer?.unobserve(item);
+    endingObserver?.unobserve(item);
     reveal(item, passed);
   }
 
@@ -147,6 +149,7 @@ function startReveal() {
 
   function observe() {
     observer?.disconnect();
+    endingObserver?.disconnect();
     window.clearTimeout(timer);
     entered.clear();
     if (reduceMotion.matches || !('IntersectionObserver' in window)) {
@@ -158,14 +161,25 @@ function startReveal() {
     const ahead = Math.round(window.innerHeight * .17);
     const behind = Math.round(window.innerHeight * .035);
     root.classList.add('motion');
-    observer = new IntersectionObserver((entries) => {
+    const updateVisibility = entries => {
       for (const { target, isIntersecting, intersectionRatio } of entries) {
         if (isIntersecting && intersectionRatio >= .16) entered.add(target);
         else entered.delete(target);
       }
       flush();
-    }, { rootMargin: '-' + behind + 'px 0px -' + ahead + 'px 0px', threshold: .16 });
-    items.filter(item => !shownAt.has(item)).forEach(item => observer.observe(item));
+    };
+    observer = new IntersectionObserver(updateVisibility, {
+      rootMargin: '-' + behind + 'px 0px -' + ahead + 'px 0px',
+      threshold: .16
+    });
+    endingObserver = new IntersectionObserver(updateVisibility, {
+      rootMargin: '-' + behind + 'px 0px -' + behind + 'px 0px',
+      threshold: .16
+    });
+    for (const item of items) {
+      if (shownAt.has(item)) continue;
+      (item.closest('.ending') ? endingObserver : observer).observe(item);
+    }
   }
 
   observe();
