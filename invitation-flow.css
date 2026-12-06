@@ -1,0 +1,184 @@
+/* Move the velvet texture separately from the opening panels. */
+.curtain {
+  position: relative;
+  overflow: hidden;
+  background-image: none;
+  transition: transform 2180ms cubic-bezier(.58, .015, .27, 1);
+}
+.curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("media-velvet.webp") no-repeat;
+  background-size: 200% 100%;
+  background-position: inherit;
+  animation: breathe-velvet 8400ms ease-in-out infinite;
+}
+.curtain.left::before { transform-origin: right center; }
+.curtain.right::before { transform-origin: left center; animation-delay: -2700ms; }
+.is-open .curtain::before { animation-play-state: paused; }
+.is-open .curtain.left { transform: translate3d(-82%, 0, 0); }
+.is-open .curtain.right { transform: translate3d(82%, 0, 0); }
+@keyframes breathe-velvet {
+  0%, 100% { transform: scale(1.005, 1.01); }
+  52% { transform: scale(1.021, 1.036); }
+}
+.open-invitation { transition: opacity 460ms ease; }
+.open-invitation > .star { animation: shimmer-seal 4900ms ease-in-out infinite; }
+.open-invitation > .opening-label { animation: label-in 820ms var(--ease) both; }
+@keyframes label-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer-seal {
+  0%, 100% { opacity: .9; transform: none; }
+  32% { opacity: .72; transform: rotate(-2deg) scale(.97); }
+  64% { opacity: 1; transform: rotate(3deg) scale(1.12); }
+}
+.names-card { background: none; filter: none; }
+.names-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("media-card.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 10px 22px #19050948);
+  pointer-events: none;
+}
+
+/* The feather travels with the window. The artwork counter-translates in place. */
+.ink-run { position: relative; display: block; overflow: hidden; }
+.ink-track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 115%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 87%, transparent);
+  mask-image: linear-gradient(90deg, #000 87%, transparent);
+}
+.ink-track > img {
+  width: 86.9565217%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
+}
+.js .cover-writing .ink-track, .js.motion .scroll-ink .ink-track { transform: translateX(-100%); }
+.js .cover-writing .ink-track > img, .js.motion .scroll-ink .ink-track > img { transform: translateX(115%); }
+
+.js .is-open .cover-writing .ink-track,
+.js.motion .is-visible > .scroll-ink .ink-track,
+.js.motion .scroll-ink.is-visible .ink-track {
+  animation: advance-ink-window var(--write-duration) cubic-bezier(.34, .1, .24, 1) var(--write-delay) both;
+}
+.js .is-open .cover-writing .ink-track > img,
+.js.motion .is-visible > .scroll-ink .ink-track > img,
+.js.motion .scroll-ink.is-visible .ink-track > img {
+  animation: hold-ink-in-place var(--write-duration) cubic-bezier(.34, .1, .24, 1) var(--write-delay) both;
+}
+@keyframes advance-ink-window { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes hold-ink-in-place { from { transform: translateX(115%); } to { transform: none; } }
+
+.cover-writing.ivan { --write-delay: 1050ms; --write-duration: 1070ms; }
+.cover-writing.and { --write-delay: 2190ms; --write-duration: 345ms; }
+.cover-writing.lyaman { --write-delay: 2600ms; --write-duration: 1300ms; }
+.venue-name .ink-run {
+  --write-delay: 100ms;
+  --write-duration: 1120ms;
+  width: calc(152 * var(--u));
+  margin: calc(13 * var(--u)) auto 0;
+}
+.venue .banquet.ink-run { --write-delay: 80ms; --write-duration: 1390ms; }
+.js.motion .banquet.reveal.ink-run {
+  mask-image: none;
+  transition: opacity 800ms var(--ease), transform 910ms var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+
+.js .is-open .names-ornament, .js .is-open .cover-star-left, .js .is-open .cover-star-right {
+  animation: enter-star 680ms ease both, cover-star-glint 3200ms ease-in-out 2;
+}
+.js .is-open .names-ornament { animation-delay: 4040ms, 4770ms !important; }
+.js .is-open .cover-star-left { --star-turn: -3deg; animation-delay: 4210ms, 5110ms !important; }
+.js .is-open .cover-star-right { --star-turn: 4deg; animation-delay: 4410ms, 5510ms !important; }
+@keyframes enter-star { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cover-star-glint {
+  0%, 100% { opacity: 1; transform: none; }
+  32% { opacity: .73; transform: scale(.98); }
+  65% { opacity: 1; transform: scale(1.13) rotate(var(--star-turn, 3deg)); }
+}
+
+/* The curved paper stays opaque while its edge rises under the curtain. */
+.welcome::before {
+  inset: calc(-24 * var(--u)) 0 calc(-12 * var(--u));
+  background-position: center calc(50% + 6 * var(--u));
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: 54% 46% 0 0 / calc(14 * var(--u)) calc(11 * var(--u)) 0 0;
+  transition: transform 1100ms var(--ease);
+}
+.js.motion .welcome:not(.paper-arrived)::before { transform: translateY(calc(10 * var(--u))); }
+.paper-entry { position: absolute; inset: 0 0 auto; height: 2px; pointer-events: none; }
+
+.response-finale > .on-paper, .response-finale .ending { background: none; }
+.response-finale .ending::before {
+  height: 100%;
+  background: var(--wine) url("media-velvet.webp") top center / 100% 100% no-repeat;
+  clip-path: polygon(0 calc(57 * var(--u)), 10% calc(62 * var(--u)), 20% calc(70 * var(--u)),
+    30% calc(77 * var(--u)), 40% calc(78 * var(--u)), 50% calc(74 * var(--u)),
+    60% calc(68 * var(--u)), 70% calc(60 * var(--u)), 80% calc(54 * var(--u)),
+    90% calc(52 * var(--u)), 100% calc(56 * var(--u)), 100% 100%, 0 100%);
+}
+.js.motion .velvet-sections.velvet-arrived::before {
+  transform-origin: center top;
+  animation: lower-velvet 2250ms var(--ease) both;
+}
+@keyframes lower-velvet {
+  0% { transform: translateY(calc(-8 * var(--u))) scaleY(1.014); }
+  69% { transform: translateY(calc(-2 * var(--u))) scaleY(1.003); }
+  100% { transform: none; }
+}
+.js.motion .fold-to-ending[data-settle].is-visible { animation: open-last-fold 2380ms var(--ease) both; }
+@keyframes open-last-fold {
+  0% { transform: translate(calc(2 * var(--u)), calc(-2 * var(--u))) scale(1.028, 1.041); }
+  62% { transform: translate(calc(.7 * var(--u)), calc(.6 * var(--u))) scale(1.009, 1.013); }
+  100% { transform: none; }
+}
+.js.motion .reveal { transition-duration: 720ms, 870ms; }
+.js.motion .reveal:not(.is-visible):not(:focus-within) { transform: translateY(6px); }
+.js.motion .event.reveal:not(.is-visible):not(:focus-within) { transform: none; }
+.js.motion .event-copy, .js.motion .event-art { transition-duration: 740ms, 880ms; }
+.js.motion .event.is-visible .event-art { transition-delay: calc(var(--delay, 0ms) + 270ms); }
+.js.motion .event.is-visible .glass-left, .js.motion .event.is-visible .glass-right { animation-delay: 270ms; }
+.js.motion .event.is-visible .glass-spark { animation-delay: 960ms; }
+.js.motion .event.is-visible .couple, .js.motion .event.is-visible .cake { animation-delay: calc(var(--delay, 0ms) + 270ms); }
+
+.js.motion .calendar.is-visible .wedding-day::before {
+  filter: drop-shadow(0 0 calc(3 * var(--u)) #f1c69845);
+  animation: calendar-candlelight 2500ms ease-in-out 850ms 2;
+}
+@keyframes calendar-candlelight {
+  0%, 100% { transform: none; }
+  31% { transform: rotate(-2.3deg) scale(1.025); }
+  65% { transform: rotate(2deg) scale(1.04); }
+}
+.js.motion #invitation-details .star.is-visible { animation-name: detail-star-glint; }
+@keyframes detail-star-glint {
+  0%, 100% { opacity: 1; transform: none; }
+  31% { opacity: .73; transform: scale(.97); }
+  59% { opacity: 1; transform: scale(1.13) rotate(var(--twinkle-turn, 3deg)); }
+  81% { opacity: .86; transform: scale(1.01); }
+}
+
+.reveal-passed, .reveal-passed *, .reveal-passed::before {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+}
+.reveal-passed .ink-track, .reveal-passed .ink-track > img {
+  animation: none !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain::before, .open-invitation > .star, .open-invitation > .opening-label,
+  .js .is-open :is(.names-ornament, .cover-star-left, .cover-star-right) { animation: none !important; }
+  .js .cover-writing .ink-track, .js .cover-writing .ink-track > img { animation: none !important; transform: none; }
+}
