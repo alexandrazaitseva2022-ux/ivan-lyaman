@@ -62,17 +62,19 @@ function startReveal() {
       gap: Number(item.dataset.revealGap || 0)
     }
   ]));
-  const entered = new Set();
+  const entered = new Map();
+  const entryHold = 160;
   const shownAt = new WeakMap();
   let observer;
   let edgeObserver;
   let endingObserver;
   let timer;
-  let topInset = 0;
   let scrollFrame;
 
   function show(item, passed = false) {
     if (shownAt.has(item)) return;
+    const container = item.parentElement?.closest('.reveal');
+    if (container && sequence.has(container)) show(container, passed);
     shownAt.set(item, passed ? -Infinity : performance.now());
     entered.delete(item);
     observer?.unobserve(item);
@@ -80,27 +82,24 @@ function startReveal() {
     reveal(item, passed);
   }
 
-  function showPassed(item) {
-    if (shownAt.has(item)) return;
-    const previous = sequence.get(item).previous;
-    if (previous) showPassed(previous);
-    show(item, true);
-  }
-
   function flush() {
     window.clearTimeout(timer);
     let nextAt = Infinity;
     let progressed = false;
-    for (const item of entered) {
+    for (const [item, enteredAt] of entered) {
       if (!inViewport(item)) continue;
       const { previous, gap } = sequence.get(item);
-      if (previous && !shownAt.has(previous)) {
-        const { bottom, height } = previous.getBoundingClientRect();
-        if (bottom > Math.max(42, topInset + height * .16)) continue;
-        showPassed(previous);
-        progressed = true;
+      let due = enteredAt + entryHold;
+      // Preserve the sequence on screen. An earlier element above the viewport
+      // does not block this one and can still animate if the guest scrolls back.
+      if (previous && previous.getBoundingClientRect().bottom > 42) {
+        if (!shownAt.has(previous)) {
+          if (!previous.contains(item)) continue;
+          show(previous);
+          progressed = true;
+        }
+        due = Math.max(due, shownAt.get(previous) + gap);
       }
-      const due = previous ? shownAt.get(previous) + gap : -Infinity;
       if (due > performance.now()) {
         nextAt = Math.min(nextAt, due);
         continue;
@@ -121,17 +120,20 @@ function startReveal() {
     entered.clear();
     if (reduceMotion.matches || !('IntersectionObserver' in window)) {
       root.classList.remove('motion');
-      items.forEach(showPassed);
+      items.forEach(item => show(item, true));
       return;
     }
 
     const ahead = Math.round(window.innerHeight * .17);
-    topInset = Math.round(window.innerHeight * .035);
+    const topInset = Math.round(window.innerHeight * .035);
     root.classList.add('motion');
     const updateVisibility = entries => {
       for (const { target, isIntersecting, intersectionRatio } of entries) {
-        if (isIntersecting && intersectionRatio >= .16) entered.add(target);
-        else entered.delete(target);
+        if (isIntersecting && intersectionRatio >= .16) {
+          if (!entered.has(target)) entered.set(target, performance.now());
+        } else {
+          entered.delete(target);
+        }
       }
       flush();
     };
@@ -162,13 +164,9 @@ function startReveal() {
 
   observe();
   window.addEventListener('scroll', () => {
-    if (scrollFrame || !root.classList.contains('motion')) return;
+    if (scrollFrame || !entered.size) return;
     scrollFrame = requestAnimationFrame(() => {
       scrollFrame = undefined;
-      // Finish sections the guest has already passed so scrolling back never shows a blank card.
-      const passed = items.filter(item => !shownAt.has(item) &&
-        !item.hasAttribute('data-ending-reveal') && item.getBoundingClientRect().bottom <= 0);
-      passed.forEach(showPassed);
       flush();
     });
   }, { passive: true });
@@ -177,7 +175,7 @@ function startReveal() {
   details.addEventListener('focusin', ({ target }) => {
     const item = target.closest('.reveal');
     if (!item || shownAt.has(item)) return;
-    showPassed(item);
+    show(item, true);
     flush();
   });
 }
