@@ -103,7 +103,7 @@ function startReveal() {
   const entered = new Set();
   const shownAt = new WeakMap();
   let observer;
-  let endingObserver;
+  let edgeObserver;
   let timer;
   let topInset = 0;
 
@@ -112,7 +112,7 @@ function startReveal() {
     shownAt.set(item, passed ? -Infinity : performance.now());
     entered.delete(item);
     observer?.unobserve(item);
-    endingObserver?.unobserve(item);
+    edgeObserver?.unobserve(item);
     reveal(item, passed);
   }
 
@@ -151,7 +151,7 @@ function startReveal() {
 
   function observe() {
     observer?.disconnect();
-    endingObserver?.disconnect();
+    edgeObserver?.disconnect();
     window.clearTimeout(timer);
     entered.clear();
     if (reduceMotion.matches || !('IntersectionObserver' in window)) {
@@ -174,13 +174,13 @@ function startReveal() {
       rootMargin: '-' + topInset + 'px 0px -' + ahead + 'px 0px',
       threshold: .16
     });
-    endingObserver = new IntersectionObserver(updateVisibility, {
+    edgeObserver = new IntersectionObserver(updateVisibility, {
       rootMargin: '-' + topInset + 'px 0px -' + topInset + 'px 0px',
       threshold: .16
     });
     for (const item of items) {
       if (shownAt.has(item)) continue;
-      (item.closest('.ending') ? endingObserver : observer).observe(item);
+      (item.closest('.ending') || item.matches('.banquet') ? edgeObserver : observer).observe(item);
     }
   }
 
