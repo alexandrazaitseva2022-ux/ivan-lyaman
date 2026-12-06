@@ -93,6 +93,9 @@ function reveal(target, passed) {
 
 function startReveal() {
   const items = [...details.querySelectorAll('.reveal, .star, [data-settle], [data-paper-entry]')];
+  const endingItems = [...details.querySelectorAll('[data-ending-reveal]')];
+  const endingTitle = details.querySelector('#ending-title');
+  const endingSignature = details.querySelector('#ending-signature');
   const sequence = new Map(items.map(item => [
     item,
     {
@@ -104,6 +107,7 @@ function startReveal() {
   const shownAt = new WeakMap();
   let observer;
   let edgeObserver;
+  let endingObserver;
   let timer;
   let topInset = 0;
 
@@ -152,6 +156,7 @@ function startReveal() {
   function observe() {
     observer?.disconnect();
     edgeObserver?.disconnect();
+    endingObserver?.disconnect();
     window.clearTimeout(timer);
     entered.clear();
     if (reduceMotion.matches || !('IntersectionObserver' in window)) {
@@ -179,8 +184,19 @@ function startReveal() {
       threshold: .16
     });
     for (const item of items) {
-      if (shownAt.has(item)) continue;
+      if (shownAt.has(item) || item.hasAttribute('data-ending-reveal')) continue;
       (item.closest('.ending') || item.matches('.banquet') ? edgeObserver : observer).observe(item);
+    }
+
+    // Either text line can enter first when guests flick straight to the bottom.
+    if (!shownAt.has(endingSignature)) {
+      endingObserver = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        endingObserver.disconnect();
+        endingItems.forEach(item => show(item));
+      });
+      endingObserver.observe(endingTitle);
+      endingObserver.observe(endingSignature);
     }
   }
 

@@ -12,13 +12,12 @@
   <title>Иван и Ляман · Приглашение на свадьбу</title>
   <link rel="icon" href="media-star.webp" type="image/webp">
   <link rel="stylesheet" href="site.css">
-  <script src="invitation-sequence.js" defer></script>
+  <script src="invitation-sequence.js?v=motion-20261206" defer></script>
 <style>
 .names-ornament { top: 18.5%; left: 45.45%; width: 9.1%; }
 .date-spark { top: calc(51 * var(--u)); left: 15.4%; width: calc(40 * var(--u)); }
 .dress-spark { z-index: 1; top: calc(164 * var(--u)); right: 13%; width: calc(41 * var(--u)); }
 .timeline { top: calc(3 * var(--u)); left: 37.5%; width: calc(36.5 * var(--u)); height: calc(220 * var(--u)); }
-.locket-lines { inset-inline: 7.18%; top: 43%; width: 85.64%; }
 .velvet-sections::before { height: calc(112 * var(--u)); }
 .rsvp-receipt { width: 100%; height: 245px; margin-top: 12px; border: 0; border-radius: 6px; background: #f9f2e7; }
 </style>
@@ -68,7 +67,7 @@
     }
     .response-finale > .dress::before { content: none; }
   </style>
-  <link rel="stylesheet" href="invitation-flow.css">
+  <link rel="stylesheet" href="invitation-flow.css?v=motion-20261206">
 </head>
 <body>
   <main class="invitation">
@@ -97,9 +96,9 @@
       <section class="welcome on-paper">
         <span id="welcome-edge" class="paper-entry" data-paper-entry aria-hidden="true"></span>
         <img class="star welcome-star" data-reveal-after="welcome-locket" data-reveal-gap="760" src="media-star.webp" alt="">
-        <h2 class="script-heading reveal" id="welcome-title" data-reveal-after="welcome-edge" data-reveal-gap="160"><img src="media-dear.svg" alt="Дорогие гости!"></h2>
-        <p class="reveal" id="welcome-copy" data-reveal-after="welcome-title" data-reveal-gap="275">Приглашаем вас на нашу свадьбу.<br>Нам очень хочется, чтобы в этот<br>зимний вечер вы были рядом.</p>
-        <div class="locket-scene reveal" id="welcome-locket" data-reveal-after="welcome-copy" data-reveal-gap="395">
+        <h2 class="script-heading ink-run scroll-ink reveal" id="welcome-title" data-reveal-after="welcome-edge" data-reveal-gap="160"><span class="ink-track"><img src="media-dear.svg" alt="Дорогие гости!"></span></h2>
+        <p class="reveal" id="welcome-copy" data-reveal-after="welcome-title" data-reveal-gap="560">Приглашаем вас на нашу свадьбу.<br>Нам очень хочется, чтобы в этот<br>зимний вечер вы были рядом.</p>
+        <div class="locket-scene reveal" id="welcome-locket" data-reveal-after="welcome-copy" data-reveal-gap="300">
           <svg class="locket-lines" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="334" height="11.8423" viewBox="0 0 334 11.8423" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Group" opacity="0.82">
 <path id="Vector" d="M0 5.69621C15 -0.503794 31 -2.00379 46.4 2.99621C57 6.39621 66.4 10.2962 75 11.6962C66.9 12.3962 56.9 9.79621 45.5 6.19621C30.2 1.29621 15.1 1.19621 0 5.69621Z" fill="#350911"/>
@@ -107,14 +106,18 @@
 </g>
 </svg>
 
-          <div class="locket"><img src="media-locket.webp" alt=""><span class="initial-ivan">И</span><span class="initial-lyaman">Л</span></div>
+          <div class="locket" role="img" aria-label="Кулон с инициалами Ивана и Ляман">
+            <img src="media-locket.webp" alt="" width="600" height="390">
+            <span class="initial-ivan" aria-hidden="true">И</span>
+            <span class="initial-lyaman" aria-hidden="true">Л</span>
+          </div>
         </div>
       </section>
       <section class="date on-wine" aria-label="Суббота, 26 декабря 2026 года">
         <div class="fabric fold-to-date" aria-hidden="true"></div>
         <img class="star date-spark" data-reveal-after="date-calendar" data-reveal-gap="720" src="media-spark.webp" alt="">
-        <h2 class="script-heading reveal" id="date-title"><img src="media-december.svg" alt="Декабрь 2026"></h2>
-        <div class="calendar reveal" id="date-calendar" data-reveal-after="date-title" data-reveal-gap="330" aria-hidden="true">
+        <h2 class="script-heading ink-run scroll-ink reveal" id="date-title"><span class="ink-track"><img src="media-december.svg" alt="Декабрь 2026"></span></h2>
+        <div class="calendar reveal" id="date-calendar" data-reveal-after="date-title" data-reveal-gap="570" aria-hidden="true">
           <div class="weekdays"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
           <div class="days">
             <span class="calendar-empty"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
@@ -175,9 +178,9 @@
             </ul>
           </section>
           <section class="wish on-paper">
-            <div class="wish-card reveal">
-              <h2 class="script-heading"><img src="media-celebrate.svg" alt="Празднуем вместе"></h2>
-              <p>Приходите с хорошим настроением<br>и готовностью танцевать!<br>Мы очень ждем встречи и будем рады<br>обнять каждого из вас.</p>
+            <div class="wish-card">
+              <h2 class="script-heading ink-run scroll-ink reveal" id="wish-title"><span class="ink-track"><img src="media-celebrate.svg" alt="Празднуем вместе"></span></h2>
+              <p class="reveal" data-reveal-after="wish-title" data-reveal-gap="560">Приходите с хорошим настроением<br>и готовностью танцевать!<br>Мы очень ждем встречи и будем рады<br>обнять каждого из вас.</p>
             </div>
           </section>
           <section class="rsvp on-paper">
@@ -196,9 +199,11 @@
           </section>
           <footer class="ending">
             <div class="fabric fold-to-ending" data-settle aria-hidden="true"></div>
-            <img class="star ending-star" data-reveal-after="ending-signature" data-reveal-gap="470" src="media-star.webp" alt="">
-            <h2 class="reveal" id="ending-title">До скорой встречи!</h2>
-            <img class="script-heading reveal" style="--delay: 130ms" src="media-signature.svg" id="ending-signature" data-reveal-after="ending-title" data-reveal-gap="390" alt="Иван и Ляман">
+            <img class="star ending-star" data-ending-reveal src="media-star.webp" alt="">
+            <h2 class="reveal" id="ending-title" data-ending-reveal>До скорой встречи!</h2>
+            <div class="script-heading ink-run scroll-ink reveal" id="ending-signature" data-ending-reveal>
+              <span class="ink-track"><img src="media-signature.svg" alt="Иван и Ляман" width="244" height="38"></span>
+            </div>
           </footer>
         </div>
       </div>

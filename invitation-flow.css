@@ -1,9 +1,14 @@
+/* Clip the moving velvet to the cover, underneath the overlapping paper. */
+.cover { z-index: 0; }
+.curtains { contain: paint; }
+#invitation-details { position: relative; z-index: 1; }
+
 /* Move the velvet texture separately from the opening panels. */
 .curtain {
   position: relative;
   overflow: hidden;
   background-image: none;
-  transition: transform 2180ms cubic-bezier(.58, .015, .27, 1);
+  transition: transform 1920ms cubic-bezier(.55, .025, .24, 1);
 }
 .curtain::before {
   content: "";
@@ -149,6 +154,72 @@
 .js.motion .event.is-visible .glass-left, .js.motion .event.is-visible .glass-right { animation-delay: 270ms; }
 .js.motion .event.is-visible .glass-spark { animation-delay: 960ms; }
 .js.motion .event.is-visible .couple, .js.motion .event.is-visible .cake { animation-delay: calc(var(--delay, 0ms) + 270ms); }
+
+/* Use the cover names' ink window for the remaining calligraphy. */
+.script-heading.ink-run { margin-inline: auto; --write-delay: 80ms; }
+.script-heading.ink-run .ink-track > img { width: 86.9565217%; }
+#welcome-title { width: calc(221 * var(--u)); aspect-ratio: 221 / 44.4596; --write-duration: 1060ms; }
+#date-title { width: calc(193 * var(--u)); aspect-ratio: 193 / 44.9116; --write-duration: 1080ms; }
+#wish-title { width: calc(240 * var(--u)); aspect-ratio: 240 / 40.649; --write-duration: 1150ms; }
+#ending-signature {
+  width: calc(244 * var(--u));
+  aspect-ratio: 244 / 37.734;
+  margin-top: calc(21 * var(--u));
+  --write-delay: 180ms;
+  --write-duration: 1230ms;
+}
+.js.motion .script-heading.scroll-ink.reveal {
+  transition-duration: 250ms;
+  transform: none;
+}
+.js.motion .ending-star.is-visible { transition-delay: 680ms; --twinkle-wait: 1250ms; }
+
+.welcome { height: auto; padding-bottom: calc(89 * var(--u)); }
+.locket-scene {
+  height: auto;
+  margin-top: calc(45 * var(--u));
+}
+.locket { width: 47.5%; transform-origin: 50% 20%; }
+.locket img { height: auto; filter: drop-shadow(0 calc(4 * var(--u)) calc(5 * var(--u)) #4b1b2228); }
+.locket span {
+  top: 56%;
+  transform: translate(-50%, -50%);
+  font-size: calc(26 * var(--u));
+}
+.locket .initial-ivan { left: 27.2%; }
+.locket .initial-lyaman { left: 72.7%; }
+.locket-lines { inset-inline: 8%; top: 53%; width: 84%; opacity: .63; }
+.locket-lines path { transform-box: view-box; transform: scaleX(.7); }
+.locket-lines path:first-child { transform-origin: left center; }
+.locket-lines path:last-child { transform-origin: right center; }
+
+.js.motion .locket-scene.is-visible .locket {
+  animation: pendant-settle 1350ms var(--ease) both;
+}
+@keyframes pendant-settle {
+  0% { transform: translateY(5px) rotate(-2.2deg) scale(.98); }
+  58% { transform: translateY(-1px) rotate(.65deg) scale(1.005); }
+  100% { transform: none; }
+}
+.locket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(111deg, transparent 44%, #fff1c770 50%, transparent 56%) 100% 0 / 235% 100% no-repeat;
+  -webkit-mask: url("media-locket.webp") center / 100% 100% no-repeat;
+  mask: url("media-locket.webp") center / 100% 100% no-repeat;
+  opacity: 0;
+}
+.js.motion .locket-scene.is-visible .locket::after {
+  animation: pendant-glint 1250ms ease-in-out 290ms both;
+}
+@keyframes pendant-glint {
+  0% { background-position: 100% 0; opacity: 0; }
+  44% { opacity: .8; }
+  100% { background-position: 0 0; opacity: 0; }
+}
+.reveal-passed .locket::after { animation: none !important; }
 
 .js.motion .calendar.is-visible .wedding-day::before {
   filter: drop-shadow(0 0 calc(3 * var(--u)) #f1c69845);
