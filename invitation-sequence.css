@@ -27,6 +27,7 @@
 .js .cover-writing { opacity: 0; }
 .js .is-open .cover-writing {
   animation: enter-lettering 160ms ease var(--write-start) both;
+  animation-delay: var(--write-start) !important;
 }
 .js .is-open .cover-writing .brush,
 .js.motion .scroll-writing.is-visible .brush,
