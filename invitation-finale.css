@@ -294,3 +294,24 @@
 }
 /* The median burgundy from the center of the printed wish card. */
 .rsvp-form button[type="submit"] { background-color: #3b0a12; }
+
+/* Programme illustrations share a 76-unit column and the same vertical center. */
+.programme-events .event {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(76 * var(--u));
+  grid-template-rows: calc(66 * var(--u)) 1fr;
+}
+.programme-events .event-copy { grid-area: 1 / 1; }
+.programme-events .event .event-art {
+  grid-area: 1 / 2;
+  place-self: center;
+  margin: 0;
+}
+.programme-events .event:nth-child(2) {
+  grid-template-columns: calc(76 * var(--u)) minmax(0, 1fr);
+}
+.programme-events .event:nth-child(2) .event-copy { grid-area: 1 / 2; }
+.programme-events .event:nth-child(2) .event-art { grid-area: 1 / 1; }
+.programme-events .event .glasses { width: calc(75 * var(--u)); height: calc(49 * var(--u)); }
+.programme-events .event:nth-child(2) .couple { width: calc(53 * var(--u)); height: calc(61 * var(--u)); }
+.programme-events .event:nth-child(3) .cake { width: calc(57 * var(--u)); height: calc(57 * var(--u)); }
