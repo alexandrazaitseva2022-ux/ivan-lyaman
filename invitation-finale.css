@@ -347,3 +347,10 @@
   transition-duration: 500ms;
   transition-timing-function: var(--soft-reveal);
 }
+
+/* Keep the active guest-name field visible without a surrounding box. */
+.rsvp textarea:focus {
+  outline: none;
+  border-bottom-color: #783e46;
+  box-shadow: inset 0 -1px #783e46;
+}
