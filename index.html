@@ -69,6 +69,7 @@
   </style>
   <link rel="stylesheet" href="invitation-flow.css?v=motion-20261206">
   <link rel="stylesheet" href="invitation-finale.css?v=final-20261206-focus">
+  <style>.rsvp-form button[hidden] { display: none; }</style>
 </head>
 <body>
   <main class="invitation">
@@ -215,13 +216,19 @@
     {
       const guestForm = document.querySelector('.rsvp-form');
       const names = guestForm.querySelector('textarea');
+      const attendance = guestForm.querySelector('fieldset');
       const receipt = guestForm.querySelector('iframe[name="rsvp-receipt"]');
       const button = guestForm.querySelector('button');
       const status = guestForm.querySelector('.form-result');
       let submitting = false;
+      let submitted = false;
       let timer;
       guestForm.addEventListener('submit', (event) => {
         event.stopImmediatePropagation();
+        if (submitted) {
+          event.preventDefault();
+          return;
+        }
         names.value = names.value.trim();
         if (!names.value || submitting) {
           event.preventDefault();
@@ -254,7 +261,10 @@
         }
         clearTimeout(timer);
         submitting = false;
-        button.disabled = false;
+        submitted = true;
+        names.readOnly = true;
+        attendance.disabled = true;
+        button.hidden = true;
         status.textContent = 'Спасибо за ответ!';
       });
     }
