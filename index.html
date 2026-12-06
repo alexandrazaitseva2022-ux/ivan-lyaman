@@ -67,6 +67,19 @@
     .response-finale > .dress::before { content: none; }
   </style>
   <link rel="stylesheet" href="invitation-flow.css?v=motion-20261206">
+  <style>
+    .music-toggle,
+    .music-toggle[aria-pressed="true"],
+    .map-link {
+      color: rgb(239 225 202 / 76%);
+      font-size: clamp(12px, calc(11.5 * var(--u)), 14px);
+      text-decoration-thickness: 1px;
+      text-underline-offset: .22em;
+    }
+    :is(.music-toggle, .music-toggle[aria-pressed="true"], .map-link):is(:hover, :focus-visible) {
+      color: var(--cream);
+    }
+  </style>
 </head>
 <body>
   <main class="invitation">
