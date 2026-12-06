@@ -19,7 +19,6 @@
 .dress-spark { z-index: 1; top: calc(164 * var(--u)); right: 13%; width: calc(41 * var(--u)); }
 .timeline { top: calc(3 * var(--u)); left: 37.5%; width: calc(36.5 * var(--u)); height: calc(220 * var(--u)); }
 .velvet-sections::before { height: calc(112 * var(--u)); }
-.rsvp-receipt { width: 100%; height: 245px; margin-top: 12px; border: 0; border-radius: 6px; background: #f9f2e7; }
 </style>
   <link rel="stylesheet" href="motion-v2.css">
   <style>
@@ -194,7 +193,8 @@
                 <label><input type="radio" name="entry.1640504909" value="К сожалению, нет">К сожалению, нет</label>
               </fieldset>
               <button type="submit">Отправить ответ</button>
-              <p class="form-result" role="status"></p><iframe class="rsvp-receipt" name="rsvp-receipt" title="Результат отправки в Google Формы" hidden></iframe>
+              <p class="form-result" role="status"></p>
+              <iframe name="rsvp-receipt" title="Служебное окно отправки ответа" tabindex="-1" aria-hidden="true" hidden></iframe>
             </form>
           </section>
           <footer class="ending">
@@ -213,7 +213,7 @@
     {
       const guestForm = document.querySelector('.rsvp-form');
       const names = guestForm.querySelector('textarea');
-      const receipt = guestForm.querySelector('.rsvp-receipt');
+      const receipt = guestForm.querySelector('iframe[name="rsvp-receipt"]');
       const button = guestForm.querySelector('button');
       const status = guestForm.querySelector('.form-result');
       let submitting = false;
@@ -229,7 +229,11 @@
           }
           return;
         }
-        receipt.hidden = true;
+        if (!navigator.onLine) {
+          event.preventDefault();
+          status.textContent = 'Нет подключения к интернету. Проверьте соединение и попробуйте ещё раз.';
+          return;
+        }
         status.textContent = 'Отправляем ответ…';
         submitting = true;
         button.disabled = true;
@@ -241,11 +245,15 @@
       }, true);
       receipt.addEventListener('load', () => {
         if (!submitting) return;
+        try {
+          if (receipt.contentWindow.location.href === 'about:blank') return;
+        } catch {
+          // Google Forms is cross-origin. The response frame stays hidden.
+        }
         clearTimeout(timer);
         submitting = false;
         button.disabled = false;
-        status.textContent = '';
-        receipt.hidden = false;
+        status.textContent = 'Спасибо за ответ!';
       });
     }
   </script>
