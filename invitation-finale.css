@@ -1,0 +1,296 @@
+.music-toggle,
+.music-toggle[aria-pressed="true"],
+.map-link {
+  color: rgb(239 225 202 / 76%);
+  font-size: clamp(12px, calc(11.5 * var(--u)), 14px);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+:is(.music-toggle, .music-toggle[aria-pressed="true"], .map-link):is(:hover, :focus-visible) {
+  color: var(--cream);
+}
+
+.curtain {
+  transition: transform 2440ms cubic-bezier(.44, .08, .27, 1);
+}
+.curtain::before { animation: none; }
+.is-open .curtains {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 46 * var(--u)), transparent calc(100% - 25 * var(--u)));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 46 * var(--u)), transparent calc(100% - 25 * var(--u)));
+}
+.is-open .curtain.left { transform: translate3d(-101%, 0, 0); }
+.is-open .curtain.right { transform: translate3d(101%, 0, 0); }
+.open-invitation { transition: opacity 330ms ease-out; }
+.open-invitation > .star { animation: enter-star 900ms ease-out both; }
+.open-invitation > .opening-label { animation: enter-star 720ms ease-out 120ms both; }
+
+.js .is-open .cover-reveal { animation: enter-star 1050ms ease-out both; }
+.js .is-open .names-card { animation-delay: 440ms !important; }
+.js .is-open .cover-kicker { animation-delay: 620ms !important; }
+.js .is-open .music-toggle { animation-delay: 1560ms !important; }
+
+.cover-writing.ivan { --write-delay: 1070ms; --write-duration: 1480ms; }
+.cover-writing.and { --write-delay: 2390ms; --write-duration: 540ms; }
+.cover-writing.lyaman { --write-delay: 2760ms; --write-duration: 1740ms; }
+.js .is-open .cover-writing .ink-track,
+.js .is-open .cover-writing .ink-track > img {
+  animation-timing-function: cubic-bezier(.34, .12, .28, 1);
+}
+
+.locket { width: 55%; rotate: -2deg; }
+.locket span { font-size: calc(29 * var(--u)); }
+.locket-lines { inset-inline: 5.5%; top: 52%; width: 89%; opacity: 1; }
+.locket-lines path { transform: scale(.74); }
+.js.motion .locket-scene.is-visible .locket { animation-name: locket-preview-settle; }
+@keyframes locket-preview-settle {
+  0% { transform: translateY(4px) rotate(4deg); }
+  68% { transform: rotate(-1deg); }
+  100% { transform: none; }
+}
+
+#welcome-title {
+  --write-delay: 110ms;
+  --write-duration: 1820ms;
+}
+.js.motion #welcome-title .ink-track,
+.js.motion #welcome-title .ink-track > img {
+  animation-timing-function: cubic-bezier(.36, .12, .31, 1);
+}
+.js.motion #welcome-copy.reveal {
+  transition-duration: 970ms, 1050ms;
+  transition-timing-function: ease-out, var(--ease);
+}
+.js.motion #welcome-copy.reveal:not(.is-visible) {
+  transform: translateY(3px);
+}
+
+.locket-scene::before {
+  content: "";
+  position: absolute;
+  inset: -31% 9% -30%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 49%, #efe4d64d, #efe4d621 39%, transparent 68%);
+}
+.js.motion #invitation-details .welcome-star.is-visible { animation: none; }
+.js.motion #invitation-details .welcome-star { transition-duration: 1000ms; }
+
+#date-title { --write-delay: 80ms; --write-duration: 1600ms; }
+.js.motion .date .calendar.reveal {
+  transition: opacity 780ms ease-out, transform 900ms var(--ease);
+}
+.js.motion .date .calendar.reveal:not(.is-visible) { transform: translateY(3px); }
+.js.motion .date .calendar .days { opacity: 1; transition: none; }
+.js.motion .date .calendar .wedding-day::before {
+  transition: opacity 610ms ease-out 420ms, transform 760ms var(--ease) 420ms;
+  transform: scale(.97);
+}
+.js.motion .date .calendar.is-visible .wedding-day::before {
+  animation: none;
+  transform: none;
+  filter: none;
+}
+.js.motion .date .calendar .wedding-day {
+  transition: color 380ms ease 680ms;
+}
+.js.motion .date .calendar.reveal-passed .wedding-day::before { transition: none; }
+.js.motion #invitation-details .date-spark.is-visible { animation: none; }
+
+/* Move the velvet at a fixed size so the texture stays sharp. */
+.js .cover .curtain::before,
+.js.motion .velvet-sections.velvet-arrived::before {
+  --velvet-x: center;
+  --velvet-travel: calc(37 * var(--u));
+  background-image: url("media-velvet.webp");
+  background-repeat: repeat-y;
+  background-size: 100% 100%;
+  background-position: var(--velvet-x) 0;
+  animation: flowing-velvet 3600ms cubic-bezier(.40, .12, .37, 1) both;
+}
+.js .cover .curtain::before {
+  background-size: 200% calc(100% + var(--velvet-travel));
+  animation-delay: 340ms;
+}
+.js .cover .curtain.left::before { --velvet-x: left; }
+.js .cover .curtain.right::before { --velvet-x: right; }
+@keyframes flowing-velvet {
+  from { background-position: var(--velvet-x) calc(-1 * var(--velvet-travel)); }
+  to { background-position: var(--velvet-x) 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .cover .curtain::before,
+  .js.motion .velvet-sections.velvet-arrived::before { animation: none; }
+}
+
+/* The same opaque part of the velvet covers every background seam. */
+#invitation-details { --fold-height: calc(82 * var(--u)); --fold-seam: calc(43 * var(--u)); }
+.welcome::before { inset-block-end: 0; }
+.section-fold {
+  height: var(--fold-height);
+  background-size: 100% 100%;
+}
+.fold-to-date { top: calc(-1 * var(--fold-seam)); }
+.fold-to-dress { top: calc(94 * var(--u) - var(--fold-seam)); }
+.fold-to-ending { top: calc(76 * var(--u) - var(--fold-seam)); }
+.velvet-sections > .response-finale::before { mask-image: none; }
+.response-finale .ending::before { clip-path: inset(calc(76 * var(--u)) 0 0); }
+
+/* Let the velvet sway without scaling its thickness or exposing the seam. */
+.js.motion .fabric.section-fold[data-settle].is-visible {
+  animation: none;
+}
+.js.motion .fabric.section-fold[data-settle].is-visible:not(.reveal-passed) {
+  animation: velvet-sway 2100ms cubic-bezier(.36, .12, .29, 1) both;
+}
+@keyframes velvet-sway {
+  0% { transform: none; }
+  37% { transform: translateY(calc(2.4 * var(--u))) skewY(.54deg); }
+  68% { transform: translateY(calc(-1.6 * var(--u))) skewY(-.26deg); }
+  100% { transform: none; }
+}
+.section-fold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(165deg, transparent 39%, #dc9a643b 50%, transparent 62%)
+    center 0 / 100% 220% no-repeat;
+  -webkit-mask: url("media-fold.webp") center / 100% 100% no-repeat;
+  mask: url("media-fold.webp") center / 100% 100% no-repeat;
+}
+.js.motion .section-fold.is-visible:not(.reveal-passed)::after {
+  animation: velvet-light-pass 2100ms ease-in-out both;
+}
+@keyframes velvet-light-pass {
+  0% { opacity: 0; background-position: center 0; }
+  48% { opacity: .58; }
+  100% { opacity: 0; background-position: center 100%; }
+}
+
+.venue-name .written-venue { --write-delay: 80ms; --write-duration: 1590ms; }
+.js.motion .venue-name .written-venue .ink-track,
+.js.motion .venue-name .written-venue .ink-track > img {
+  animation-timing-function: cubic-bezier(.36, .12, .31, 1);
+}
+.js.motion .venue-name.reveal { transition-duration: 250ms; transform: none; }
+.js.motion .venue .banquet.reveal.ink-run {
+  transition: opacity 1080ms ease-out, transform 1120ms var(--ease);
+}
+.js.motion .venue .banquet.reveal:not(.is-visible) { transform: translateY(3px); }
+.js.motion #invitation-details .venue-star.is-visible { animation: none; }
+
+#wish-title { --write-delay: 80ms; --write-duration: 1570ms; }
+#ending-signature { --write-delay: 430ms; --write-duration: 1590ms; }
+.js.motion :is(#wish-title, #ending-signature) .ink-track,
+.js.motion :is(#wish-title, #ending-signature) .ink-track > img {
+  animation-timing-function: cubic-bezier(.36, .12, .31, 1);
+}
+.js.motion :is(.programme-card, #programme-title, #dress-title, #dress-copy, .swatches .reveal,
+  .wish-card p, #rsvp-title, .rsvp-form, #ending-title).reveal:not(.reveal-passed) {
+  transition-duration: 850ms, 960ms;
+  transition-timing-function: ease-out, var(--ease);
+}
+.js.motion :is(.programme-card, #programme-title, #dress-title, #dress-copy, .swatches .reveal,
+  .wish-card p, #rsvp-title, .rsvp-form, #ending-title).reveal:not(.is-visible):not(:focus-within) {
+  transform: translateY(3px);
+}
+
+.js.motion .programme-events :is(.event-copy, .event-art) {
+  transition: opacity 840ms ease-out, transform 925ms var(--ease);
+}
+.js.motion .programme-events .event.is-visible .event-art { transition-delay: 155ms; }
+.js.motion .programme-events .event.is-visible :is(.glass, .couple, .cake) { animation: none; }
+.js.motion .programme-events .event:not(.is-visible) :is(.event-copy, .event-art) {
+  transform: translateY(3px);
+}
+.js.motion .programme-events.reveal-passed *, .js.motion .event.reveal-passed * { transition: none; }
+.js.motion .timeline [data-line] {
+  transition: clip-path 950ms var(--ease), opacity 570ms ease-out;
+}
+
+.js.motion #invitation-details :is(.programme-star, .programme-star-end, .dress-spark, .ending-star).is-visible {
+  animation: none;
+}
+.js.motion #invitation-details .ending-star.is-visible:not(.reveal-passed) {
+  transition-delay: 1700ms;
+}
+
+.star {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.venue-spark, .wish-spark {
+  position: absolute;
+  pointer-events: none;
+  aspect-ratio: 1;
+  background: url("media-spark.webp") center / 195% 195% no-repeat;
+}
+.venue-spark {
+  left: 9%;
+  bottom: 21%;
+  width: calc(20 * var(--u));
+  opacity: .9;
+}
+.wish-card { position: relative; }
+.wish-spark {
+  right: calc(20 * var(--u));
+  bottom: calc(22 * var(--u));
+  width: calc(20 * var(--u));
+  opacity: .94;
+}
+
+.js.motion .programme-events .event.is-visible:not(.reveal-passed) .glass-left {
+  animation: toast-on-left 1600ms var(--ease) 220ms both;
+}
+.js.motion .programme-events .event.is-visible:not(.reveal-passed) .glass-right {
+  animation: toast-on-right 1600ms var(--ease) 220ms both;
+}
+@keyframes toast-on-left {
+  0% { transform: translateX(-6%) rotate(-5deg); }
+  52% { transform: none; }
+  100% { transform: translateX(-2%) rotate(-1.5deg); }
+}
+@keyframes toast-on-right {
+  0% { transform: translateX(6%) rotate(5deg); }
+  52% { transform: none; }
+  100% { transform: translateX(2%) rotate(1.5deg); }
+}
+.js.motion .programme-events .event.is-visible:not(.reveal-passed) .couple {
+  animation: evening-steps 1700ms ease-in-out 180ms both;
+}
+@keyframes evening-steps {
+  0% { transform: translate(-8px, 2px) rotate(-1.5deg); }
+  27% { transform: translate(-5px, -1.7px) rotate(.6deg); }
+  49% { transform: translate(-3.2px, 1px) rotate(-.65deg); }
+  72% { transform: translate(-1.4px, -1.25px) rotate(.55deg); }
+  100% { transform: none; }
+}
+.js.motion .programme-events .event.is-visible:not(.reveal-passed) .cake {
+  transform-origin: 50% 88%;
+  animation: cake-sway 1550ms ease-in-out 220ms both;
+}
+@keyframes cake-sway {
+  0%, 100% { transform: none; }
+  37% { transform: rotate(-2.2deg); }
+  66% { transform: rotate(1.3deg); }
+}
+
+.js .is-open :is(.names-ornament, .cover-star-right),
+.js.motion #invitation-details .star.is-visible:not(.reveal-passed) {
+  animation: star-settle 1200ms ease-out var(--spark-wait, 0ms) both;
+}
+.js .is-open .names-ornament { animation-delay: 4540ms !important; }
+.js .is-open .cover-star-right { animation-delay: 4760ms !important; }
+.js.motion #invitation-details .ending-star { --spark-wait: 1910ms; }
+@keyframes star-settle {
+  0% { opacity: 0; transform: rotate(-2.2deg); }
+  55% { opacity: .88; transform: rotate(2deg); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .is-open :is(.names-ornament, .cover-star-right),
+  .js.motion #invitation-details .star.is-visible:not(.reveal-passed) { animation: none; }
+}
+/* The median burgundy from the center of the printed wish card. */
+.rsvp-form button[type="submit"] { background-color: #3b0a12; }

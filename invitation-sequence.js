@@ -23,48 +23,12 @@ function playMusic() {
   music.play().catch(syncMusicButton);
 }
 
-let effectsContext;
-function prepareEffects() {
-  if (reduceMotion.matches) return;
-  const AudioEngine = window.AudioContext || window.webkitAudioContext;
-  if (!AudioEngine) return;
-  try {
-    effectsContext ??= new AudioEngine();
-    if (effectsContext.state !== 'running') effectsContext.resume().catch(() => {});
-  } catch {
-    // The effect is optional when the browser cannot start a second audio stream.
-  }
-}
-
-function playGlassChime() {
-  if (music.paused || music.muted || document.hidden || reduceMotion.matches ||
-      effectsContext?.state !== 'running') return;
-  const start = effectsContext.currentTime;
-  const tones = [
-    { frequency: 1167, level: .037, duration: .47 },
-    { frequency: 1748, level: .016, duration: .31 },
-    { frequency: 2415, level: .008, duration: .19 }
-  ];
-  for (const { frequency, level, duration } of tones) {
-    const tone = effectsContext.createOscillator();
-    const envelope = effectsContext.createGain();
-    tone.frequency.value = frequency;
-    envelope.gain.setValueAtTime(.0001, start);
-    envelope.gain.exponentialRampToValueAtTime(level, start + .008);
-    envelope.gain.exponentialRampToValueAtTime(.0001, start + duration);
-    tone.connect(envelope).connect(effectsContext.destination);
-    tone.start(start);
-    tone.stop(start + duration);
-  }
-}
-
 musicButton.addEventListener('click', () => {
   if (!music.paused) {
     music.pause();
     return;
   }
   playMusic();
-  prepareEffects();
 });
 
 function inViewport(element) {
@@ -84,11 +48,6 @@ function reveal(target, passed) {
   const step = target.dataset.step;
   if (!step) return;
   target.closest('.programme-events').classList.add('step-' + step);
-  if (step === '1' && !passed) {
-    window.setTimeout(() => {
-      if (inViewport(target)) playGlassChime();
-    }, 960);
-  }
 }
 
 function startReveal() {
@@ -110,6 +69,7 @@ function startReveal() {
   let endingObserver;
   let timer;
   let topInset = 0;
+  let scrollFrame;
 
   function show(item, passed = false) {
     if (shownAt.has(item)) return;
@@ -201,6 +161,17 @@ function startReveal() {
   }
 
   observe();
+  window.addEventListener('scroll', () => {
+    if (scrollFrame || !root.classList.contains('motion')) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = undefined;
+      // Finish sections the guest has already passed so scrolling back never shows a blank card.
+      const passed = items.filter(item => !shownAt.has(item) &&
+        !item.hasAttribute('data-ending-reveal') && item.getBoundingClientRect().bottom <= 0);
+      passed.forEach(showPassed);
+      flush();
+    });
+  }, { passive: true });
   window.addEventListener('resize', observe);
   reduceMotion.addEventListener?.('change', observe);
   details.addEventListener('focusin', ({ target }) => {
@@ -219,7 +190,6 @@ guestNames.addEventListener('input', () => {
 openButton.addEventListener('click', () => {
   const keyboard = openButton.matches(':focus-visible');
   playMusic();
-  prepareEffects();
   invitation.classList.add('is-open');
   openButton.setAttribute('aria-expanded', 'true');
   openButton.disabled = true;

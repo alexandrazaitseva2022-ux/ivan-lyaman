@@ -11,8 +11,9 @@
   <meta property="og:url" content="https://alexandrazaitseva2022-ux.github.io/ivan-lyaman/">
   <title>Иван и Ляман · Приглашение на свадьбу</title>
   <link rel="icon" href="media-star.webp" type="image/webp">
+  <link rel="preload" href="media-velvet.webp" as="image">
   <link rel="stylesheet" href="site.css">
-  <script src="invitation-sequence.js?v=motion-20261206" defer></script>
+  <script src="invitation-sequence.js?v=final-20261206" defer></script>
 <style>
 .names-ornament { top: 18.5%; left: 45.45%; width: 9.1%; }
 .date-spark { top: calc(51 * var(--u)); left: 15.4%; width: calc(40 * var(--u)); }
@@ -67,19 +68,7 @@
     .response-finale > .dress::before { content: none; }
   </style>
   <link rel="stylesheet" href="invitation-flow.css?v=motion-20261206">
-  <style>
-    .music-toggle,
-    .music-toggle[aria-pressed="true"],
-    .map-link {
-      color: rgb(239 225 202 / 76%);
-      font-size: clamp(12px, calc(11.5 * var(--u)), 14px);
-      text-decoration-thickness: 1px;
-      text-underline-offset: .22em;
-    }
-    :is(.music-toggle, .music-toggle[aria-pressed="true"], .map-link):is(:hover, :focus-visible) {
-      color: var(--cream);
-    }
-  </style>
+  <link rel="stylesheet" href="invitation-finale.css?v=final-20261206">
 </head>
 <body>
   <main class="invitation">
@@ -94,7 +83,6 @@
             <span class="ink-run cover-writing lyaman" aria-hidden="true" style="aspect-ratio: 191.256 / 59.046"><span class="ink-track"><img src="media-lyaman.svg" alt="" width="191" height="59" decoding="async"></span></span>
           </h1>
         </div>
-        <img class="star cover-star-left cover-reveal" src="media-spark.webp" alt="">
         <img class="star cover-star-right cover-reveal" src="media-star.webp" alt="">
         <button class="music-toggle cover-reveal" type="button" aria-pressed="false" disabled>Включить музыку</button>
       </div>
@@ -102,15 +90,15 @@
       <button class="open-invitation" type="button" aria-expanded="false" aria-controls="invitation-details">
         <img class="star" src="media-star.webp" alt=""><span class="opening-label">Открыть приглашение</span>
       </button>
-      <audio id="music" preload="auto" src="music-my-favorite-things.mp3"></audio>
+      <audio id="music" preload="metadata" src="music-my-favorite-things.mp3"></audio>
     </section>
     <div id="invitation-details">
       <section class="welcome on-paper">
         <span id="welcome-edge" class="paper-entry" data-paper-entry aria-hidden="true"></span>
-        <img class="star welcome-star" data-reveal-after="welcome-locket" data-reveal-gap="760" src="media-star.webp" alt="">
+        <img class="star welcome-star" data-reveal-after="welcome-copy" data-reveal-gap="960" src="media-star.webp" alt="">
         <h2 class="script-heading ink-run scroll-ink reveal" id="welcome-title" data-reveal-after="welcome-edge" data-reveal-gap="160"><span class="ink-track"><img src="media-dear.svg" alt="Дорогие гости!"></span></h2>
-        <p class="reveal" id="welcome-copy" data-reveal-after="welcome-title" data-reveal-gap="560">Приглашаем вас на нашу свадьбу.<br>Нам очень хочется, чтобы в этот<br>зимний вечер вы были рядом.</p>
-        <div class="locket-scene reveal" id="welcome-locket" data-reveal-after="welcome-copy" data-reveal-gap="300">
+        <p class="reveal" id="welcome-copy" data-reveal-after="welcome-title" data-reveal-gap="1780">Приглашаем вас на нашу свадьбу.<br>Нам очень хочется, чтобы в этот<br>зимний вечер вы были рядом.</p>
+        <div class="locket-scene reveal" id="welcome-locket" data-reveal-after="welcome-copy" data-reveal-gap="720">
           <svg class="locket-lines" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="334" height="11.8423" viewBox="0 0 334 11.8423" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Group" opacity="0.82">
 <path id="Vector" d="M0 5.69621C15 -0.503794 31 -2.00379 46.4 2.99621C57 6.39621 66.4 10.2962 75 11.6962C66.9 12.3962 56.9 9.79621 45.5 6.19621C30.2 1.29621 15.1 1.19621 0 5.69621Z" fill="#350911"/>
@@ -126,10 +114,10 @@
         </div>
       </section>
       <section class="date on-wine" aria-label="Суббота, 26 декабря 2026 года">
-        <div class="fabric fold-to-date" aria-hidden="true"></div>
-        <img class="star date-spark" data-reveal-after="date-calendar" data-reveal-gap="720" src="media-spark.webp" alt="">
-        <h2 class="script-heading ink-run scroll-ink reveal" id="date-title"><span class="ink-track"><img src="media-december.svg" alt="Декабрь 2026"></span></h2>
-        <div class="calendar reveal" id="date-calendar" data-reveal-after="date-title" data-reveal-gap="570" aria-hidden="true">
+        <div class="fabric fold-to-date section-fold" id="calendar-fold" data-settle aria-hidden="true"></div>
+        <img class="star date-spark" data-reveal-after="date-calendar" data-reveal-gap="1040" src="media-spark.webp" alt="">
+        <h2 class="script-heading ink-run scroll-ink reveal" id="date-title" data-reveal-after="calendar-fold" data-reveal-gap="620"><span class="ink-track"><img src="media-december.svg" alt="Декабрь 2026"></span></h2>
+        <div class="calendar reveal" id="date-calendar" data-reveal-after="date-title" data-reveal-gap="1760" aria-hidden="true">
           <div class="weekdays"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
           <div class="days">
             <span class="calendar-empty"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
@@ -142,17 +130,17 @@
       </section>
       <div class="velvet-sections">
         <section class="venue">
-          <img class="star venue-star" data-reveal-after="venue-drawing" data-reveal-gap="1600" src="media-star.webp" alt="">
+          <span class="star venue-spark" data-reveal-after="venue-address" data-reveal-gap="1040" aria-hidden="true"></span>
+          <img class="star venue-star" data-reveal-after="venue-address" data-reveal-gap="780" src="media-star.webp" alt="">
           <h2 class="reveal" id="venue-title" data-velvet-entry>Место встречи</h2>
-          <p class="venue-name reveal" id="venue-name" data-reveal-after="venue-title" data-reveal-gap="325"><span class="ink-run scroll-ink written-venue" role="img" aria-label="Green Castle" style="aspect-ratio: 152 / 32.6763"><span class="ink-track"><img src="media-venue.svg" alt="" width="152" height="33" decoding="async"></span></span></p>
-          <span class="ink-run banquet reveal scroll-ink" id="venue-drawing" data-reveal-after="venue-name" data-reveal-gap="620" aria-hidden="true" style="aspect-ratio: 1536 / 1024"><span class="ink-track"><img src="table-ink.webp" alt="" width="1536" height="1024" decoding="async"></span></span>
-          <p class="address reveal" id="venue-address" data-reveal-after="venue-drawing" data-reveal-gap="395">проспект Обуховской Обороны, 149Х<br>Санкт-Петербург</p>
+          <p class="venue-name reveal" id="venue-name" data-reveal-after="venue-title" data-reveal-gap="520"><span class="ink-run scroll-ink written-venue" role="img" aria-label="Green Castle" style="aspect-ratio: 152 / 32.6763"><span class="ink-track"><img src="media-venue.svg" alt="" width="152" height="33" decoding="async"></span></span></p>
+          <span class="ink-run banquet reveal" id="venue-drawing" data-reveal-after="venue-name" data-reveal-gap="1710" aria-hidden="true" style="aspect-ratio: 1536 / 1024"><span class="ink-track"><img src="table-ink.webp" alt="" width="1536" height="1024" decoding="async"></span></span>
+          <p class="address reveal" id="venue-address" data-reveal-after="venue-drawing" data-reveal-gap="840">проспект Обуховской Обороны, 149Х<br>Санкт-Петербург</p>
           <a class="map-link reveal" data-reveal-after="venue-address" data-reveal-gap="220" href="https://yandex.ru/maps/org/green_castle/25572149309/" target="_blank" rel="noopener">Открыть на карте</a>
         </section>
         <section class="programme">
-          <div class="programme-card">
-            <img class="star programme-star" data-reveal-after="programme-first" data-reveal-gap="710" src="media-spark.webp" alt="">
-            <h2 class="reveal" id="programme-title">Программа вечера</h2>
+          <div class="programme-card reveal" id="programme-card">
+            <h2 class="reveal" id="programme-title" data-reveal-after="programme-card" data-reveal-gap="350">Программа вечера</h2>
             <div class="programme-events">
               <svg class="timeline" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="36.5" height="220" viewBox="0 0 36.5 220" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
@@ -166,38 +154,39 @@
 </g></g></svg>
 
               <ol>
-                <li class="event reveal" data-step="1" id="programme-first" data-reveal-after="programme-title" data-reveal-gap="365"><div class="event-copy"><time>17:00</time><p>Сбор гостей</p></div><div class="event-art glasses" aria-hidden="true"><span class="glass glass-left"></span><span class="glass glass-right"></span><span class="glass-spark"></span></div></li>
-                <li class="event reveal" data-step="2" id="programme-middle" data-reveal-after="programme-first" data-reveal-gap="365"><div class="event-copy"><time>18:00</time><p>Выход молодоженов</p></div><img class="event-art couple" src="couple-ink.webp" alt="" width="60" height="69"></li>
-                <li class="event reveal" data-step="3" id="programme-last" data-reveal-after="programme-middle" data-reveal-gap="410"><div class="event-copy"><time>22:00</time><p>Свадебный торт</p></div><img class="event-art cake" src="cake-ink.webp" alt="" width="59" height="61"></li>
+                <li class="event reveal" data-step="1" id="programme-first" data-reveal-after="programme-title" data-reveal-gap="560"><div class="event-copy"><time>17:00</time><p>Сбор гостей</p></div><div class="event-art glasses" aria-hidden="true"><span class="glass glass-left"></span><span class="glass glass-right"></span></div></li>
+                <li class="event reveal" data-step="2" id="programme-middle" data-reveal-after="programme-first" data-reveal-gap="660"><div class="event-copy"><time>18:00</time><p>Выход молодоженов</p></div><img class="event-art couple" src="couple-ink.webp" alt="" width="60" height="69"></li>
+                <li class="event reveal" data-step="3" id="programme-last" data-reveal-after="programme-middle" data-reveal-gap="660"><div class="event-copy"><time>22:00</time><p>Свадебный торт</p></div><img class="event-art cake" src="cake-ink.webp" alt="" width="59" height="61"></li>
               </ol>
             </div>
-            <img class="star programme-star-end" data-reveal-after="programme-last" data-reveal-gap="720" src="media-star.webp" alt="">
+            <img class="star programme-star-end" data-reveal-after="programme-last" data-reveal-gap="1030" src="media-star.webp" alt="">
           </div>
         </section>
         <div class="response-finale">
           <section class="dress on-paper">
-            <div class="fabric fold-to-dress" data-settle aria-hidden="true"></div>
-            <img class="star dress-spark" data-reveal-after="dress-swatches" data-reveal-gap="760" src="media-spark.webp" alt="">
+            <div class="fabric fold-to-dress section-fold" data-settle aria-hidden="true"></div>
+            <img class="star dress-spark" data-reveal-after="dress-swatches" data-reveal-gap="1250" src="media-spark.webp" alt="">
             <h2 class="reveal" id="dress-title">Дресс-код</h2>
-            <p class="reveal" id="dress-copy" data-reveal-after="dress-title" data-reveal-gap="250">Будем рады, если вы поддержите атмосферу торжества в выбранных оттенках.</p>
+            <p class="reveal" id="dress-copy" data-reveal-after="dress-title" data-reveal-gap="460">Будем рады, если вы поддержите атмосферу торжества в выбранных оттенках.</p>
             <ul class="swatches" aria-label="Палитра дресс-кода">
-              <li class="reveal" id="dress-swatches" data-reveal-after="dress-copy" data-reveal-gap="360" style="--delay:70ms"><img src="media-swatch-1.webp" alt="Бордовый" loading="lazy"></li>
-              <li class="reveal" data-reveal-after="dress-copy" data-reveal-gap="360" style="--delay:150ms"><img src="media-swatch-2.webp" alt="Шоколадный" loading="lazy"></li>
-              <li class="reveal" data-reveal-after="dress-copy" data-reveal-gap="360" style="--delay:230ms"><img src="media-swatch-3.webp" alt="Изумрудный" loading="lazy"></li>
-              <li class="reveal" data-reveal-after="dress-copy" data-reveal-gap="360" style="--delay:110ms"><img src="media-swatch-4.webp" alt="Оливковый" loading="lazy"></li>
-              <li class="reveal" data-reveal-after="dress-copy" data-reveal-gap="360" style="--delay:190ms"><img src="media-swatch-5.webp" alt="Тауп" loading="lazy"></li>
-              <li class="reveal" data-reveal-after="dress-copy" data-reveal-gap="360" style="--delay:270ms"><img src="media-swatch-6.webp" alt="Черный" loading="lazy"></li>
+              <li class="reveal" id="dress-swatches" data-reveal-after="dress-copy" data-reveal-gap="550" style="--delay:0ms"><img src="media-swatch-1.webp" alt="Бордовый" loading="lazy"></li>
+              <li class="reveal" data-reveal-after="dress-copy" data-reveal-gap="550" style="--delay:85ms"><img src="media-swatch-2.webp" alt="Шоколадный" loading="lazy"></li>
+              <li class="reveal" data-reveal-after="dress-copy" data-reveal-gap="550" style="--delay:170ms"><img src="media-swatch-3.webp" alt="Изумрудный" loading="lazy"></li>
+              <li class="reveal" data-reveal-after="dress-copy" data-reveal-gap="550" style="--delay:255ms"><img src="media-swatch-4.webp" alt="Оливковый" loading="lazy"></li>
+              <li class="reveal" data-reveal-after="dress-copy" data-reveal-gap="550" style="--delay:340ms"><img src="media-swatch-5.webp" alt="Тауп" loading="lazy"></li>
+              <li class="reveal" data-reveal-after="dress-copy" data-reveal-gap="550" style="--delay:425ms"><img src="media-swatch-6.webp" alt="Черный" loading="lazy"></li>
             </ul>
           </section>
           <section class="wish on-paper">
             <div class="wish-card">
+              <span class="star wish-spark" data-reveal-after="wish-copy" data-reveal-gap="880" aria-hidden="true"></span>
               <h2 class="script-heading ink-run scroll-ink reveal" id="wish-title"><span class="ink-track"><img src="media-celebrate.svg" alt="Празднуем вместе"></span></h2>
-              <p class="reveal" data-reveal-after="wish-title" data-reveal-gap="560">Приходите с хорошим настроением<br>и готовностью танцевать!<br>Мы очень ждем встречи и будем рады<br>обнять каждого из вас.</p>
+              <p class="reveal" id="wish-copy" data-reveal-after="wish-title" data-reveal-gap="1570">Приходите с хорошим настроением<br>и готовностью танцевать!<br>Мы очень ждем встречи и будем рады<br>обнять каждого из вас.</p>
             </div>
           </section>
           <section class="rsvp on-paper">
             <h2 class="reveal" id="rsvp-title">Ваш ответ</h2>
-            <form class="rsvp-form reveal" data-reveal-after="rsvp-title" data-reveal-gap="170" action="https://docs.google.com/forms/d/e/1FAIpQLSccRm_ekL-93U13v8JXjP8Z-wmB-IXToxi6lbXqOrIId9A-iQ/formResponse?embedded=true&amp;hl=ru" target="rsvp-receipt" method="post" style="--delay: 130ms">
+            <form class="rsvp-form reveal" data-reveal-after="rsvp-title" data-reveal-gap="420" action="https://docs.google.com/forms/d/e/1FAIpQLSccRm_ekL-93U13v8JXjP8Z-wmB-IXToxi6lbXqOrIId9A-iQ/formResponse?embedded=true&amp;hl=ru" target="rsvp-receipt" method="post">
               <label for="guest-names">Имена гостей</label>
               <textarea id="guest-names" name="entry.1616907471" maxlength="800" rows="1" placeholder="Каждое имя с новой строки" required></textarea>
               <fieldset>
@@ -211,7 +200,7 @@
             </form>
           </section>
           <footer class="ending">
-            <div class="fabric fold-to-ending" data-settle aria-hidden="true"></div>
+            <div class="fabric fold-to-ending section-fold" data-settle aria-hidden="true"></div>
             <img class="star ending-star" data-ending-reveal src="media-star.webp" alt="">
             <h2 class="reveal" id="ending-title" data-ending-reveal>До скорой встречи!</h2>
             <div class="script-heading ink-run scroll-ink reveal" id="ending-signature" data-ending-reveal>
