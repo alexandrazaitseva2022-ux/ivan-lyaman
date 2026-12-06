@@ -105,6 +105,7 @@ function startReveal() {
   let observer;
   let endingObserver;
   let timer;
+  let topInset = 0;
 
   function show(item, passed = false) {
     if (shownAt.has(item)) return;
@@ -130,7 +131,8 @@ function startReveal() {
       if (!inViewport(item)) continue;
       const { previous, gap } = sequence.get(item);
       if (previous && !shownAt.has(previous)) {
-        if (previous.getBoundingClientRect().bottom >= 0) continue;
+        const { bottom, height } = previous.getBoundingClientRect();
+        if (bottom > Math.max(42, topInset + height * .16)) continue;
         showPassed(previous);
         progressed = true;
       }
@@ -159,7 +161,7 @@ function startReveal() {
     }
 
     const ahead = Math.round(window.innerHeight * .17);
-    const behind = Math.round(window.innerHeight * .035);
+    topInset = Math.round(window.innerHeight * .035);
     root.classList.add('motion');
     const updateVisibility = entries => {
       for (const { target, isIntersecting, intersectionRatio } of entries) {
@@ -169,11 +171,11 @@ function startReveal() {
       flush();
     };
     observer = new IntersectionObserver(updateVisibility, {
-      rootMargin: '-' + behind + 'px 0px -' + ahead + 'px 0px',
+      rootMargin: '-' + topInset + 'px 0px -' + ahead + 'px 0px',
       threshold: .16
     });
     endingObserver = new IntersectionObserver(updateVisibility, {
-      rootMargin: '-' + behind + 'px 0px -' + behind + 'px 0px',
+      rootMargin: '-' + topInset + 'px 0px -' + topInset + 'px 0px',
       threshold: .16
     });
     for (const item of items) {
