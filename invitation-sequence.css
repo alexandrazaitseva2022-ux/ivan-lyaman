@@ -1,0 +1,115 @@
+/* The paper edge moves under the scene without moving the text or the layout. */
+.welcome::before {
+  inset-block-start: calc(-17 * var(--u));
+  background-position: center calc(50% + 8.5 * var(--u));
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: 54% 46% 0 0 / calc(14 * var(--u)) calc(11 * var(--u)) 0 0;
+  transition: inset-block-start 1200ms var(--ease), border-radius 1200ms var(--ease);
+}
+.js.motion .welcome:not(.paper-arrived)::before {
+  inset-block-start: calc(-6 * var(--u));
+  border-top-left-radius: 54% calc(4 * var(--u));
+  border-top-right-radius: 46% calc(3 * var(--u));
+}
+.paper-entry {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  pointer-events: none;
+}
+
+.ink-drawing .brush {
+  stroke-dasharray: 1 1;
+  stroke-linecap: butt;
+  opacity: 0;
+}
+.js .cover-writing { opacity: 0; }
+.js .is-open .cover-writing {
+  animation: enter-lettering 160ms ease var(--write-start) both;
+}
+.js .is-open .cover-writing .brush,
+.js.motion .scroll-writing.is-visible .brush,
+.js.motion .is-visible > .scroll-writing .brush {
+  animation-name: draw-clean-ink;
+  animation-duration: calc(var(--pen-length, 800ms) * var(--pen-speed, 1));
+  animation-delay: calc(var(--write-start) + var(--pen-delay, 0ms) * var(--pen-speed, 1));
+}
+@keyframes enter-lettering { to { opacity: 1; } }
+@keyframes draw-clean-ink {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  7% { opacity: 1; }
+  100% { opacity: 1; stroke-dashoffset: 0; }
+}
+.cover-writing { --pen-speed: .91; }
+.cover-writing.ivan { --write-start: 1030ms; --write-end: 2510ms; }
+.cover-writing.and { --write-start: 2810ms; --write-end: 3120ms; }
+.cover-writing.lyaman { --write-start: 3420ms; --write-end: 5150ms; }
+
+.js .is-open .names-ornament,
+.js .is-open .cover-star-left,
+.js .is-open .cover-star-right {
+  animation: enter-star 680ms ease both, cover-star-glint 3200ms ease-in-out 2;
+}
+.js .is-open .names-ornament { animation-delay: 5460ms, 6130ms !important; }
+.js .is-open .cover-star-left {
+  --star-turn: -3deg;
+  animation-delay: 5640ms, 6620ms !important;
+}
+.js .is-open .cover-star-right {
+  --star-turn: 4deg;
+  animation-delay: 5820ms, 7040ms !important;
+}
+@keyframes enter-star { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cover-star-glint {
+  0%, 100% { opacity: 1; transform: none; }
+  32% { opacity: .73; transform: scale(.98); }
+  65% { opacity: 1; transform: scale(1.13) rotate(var(--star-turn, 3deg)); }
+}
+
+.js.motion .event.is-visible .event-art { transition-delay: calc(var(--delay, 0ms) + 270ms); }
+.js.motion .event.is-visible .glass-left,
+.js.motion .event.is-visible .glass-right { animation-delay: 270ms; }
+.js.motion .event.is-visible .glass-spark { animation-delay: 960ms; }
+.js.motion .event.is-visible .couple,
+.js.motion .event.is-visible .cake { animation-delay: calc(var(--delay, 0ms) + 270ms); }
+
+.js.motion .velvet-sections.velvet-arrived::before {
+  animation: lower-velvet 2350ms var(--ease) both;
+}
+@keyframes lower-velvet {
+  0% { background-size: 100% 101.6%; background-position: center calc(-8 * var(--u)); }
+  68% { background-size: 100% 100.45%; background-position: center calc(-2.2 * var(--u)); }
+  100% { background-size: 100% 100%; background-position: center top; }
+}
+.js.motion .fold-to-ending[data-settle].is-visible {
+  animation: open-last-fold 2380ms var(--ease) both;
+}
+@keyframes open-last-fold {
+  0% { transform: translate(calc(2 * var(--u)), calc(-2 * var(--u))) scale(1.028, 1.041); }
+  62% { transform: translate(calc(.7 * var(--u)), calc(.6 * var(--u))) scale(1.009, 1.013); }
+  100% { transform: none; }
+}
+
+.reveal-passed, .reveal-passed *, .reveal-passed::before {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+}
+.reveal-passed .brush-done { opacity: 1 !important; }
+
+.js.motion #invitation-details .star.is-visible {
+  animation-name: detail-star-glint;
+}
+@keyframes detail-star-glint {
+  0%, 100% { opacity: 1; transform: none; }
+  31% { opacity: .73; transform: scale(.97); }
+  59% { opacity: 1; transform: scale(1.13) rotate(var(--twinkle-turn, 3deg)); filter: drop-shadow(0 0 2px #eac48559); }
+  81% { opacity: .86; transform: scale(1.01); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .is-open .cover-writing { opacity: 1; animation: none !important; }
+  .js .is-open :is(.names-ornament, .cover-star-left, .cover-star-right) { animation: none !important; }
+}
